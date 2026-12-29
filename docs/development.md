@@ -1,10 +1,12 @@
 # Development
 
-Dusk Community uses Node.js 22 or later and browser JavaScript. The source runs directly. There is no frontend bundle to build or runtime dependency tree to install.
+The Dusk desktop interface uses Node.js 22 or later and browser JavaScript. Run it directly from source without installing npm packages. The [Windows launcher](#windows-desktop-app) and [Android APK](#android-client-and-bridge) have separate build tools.
 
 ## Get a working copy
 
-Close any other Dusk instance using port 4317 before starting the server.
+Use the current `main` branch or the [main ZIP](https://github.com/Sez0x/Dusk/archive/refs/heads/main.zip) for all platforms. GitHub's v0.2.0 source archive predates the Android folder. For the published Android 0.2.0 build, see the [exact Android sources](https://github.com/Sez0x/Dusk/tree/8b79cbeb39b4c828d1bfb81cf4babe8995534fdf/android).
+
+Close any other Dusk instance using port 4317 before starting the server. For a ZIP, open a terminal in the folder containing `dusk.mjs` and start at `node --version`.
 
 ```sh
 git clone https://github.com/Sez0x/Dusk.git
@@ -28,7 +30,9 @@ The `--no-update` flag keeps the process on your working copy even if a newer re
 
 ## Windows desktop app
 
-Follow the [Windows build instructions](../windows/README.md) for the x64 launcher, installers and portable ZIP. Build in a clean parent folder. The scripts create sibling directories for the payload, tools and release files.
+Follow the [Windows build instructions](../windows/README.md) for the x64 launcher, installers and portable ZIP. Use a checkout inside a clean parent directory. The scripts default to `..\payload`, `..\tools` and `..\release`. Every file in the payload goes into the packages. Keep build tools, user data and signing material outside it.
+
+For 0.2.0, `windows/build.ps1` fetches Node.js 24.24.0 x64 and the WebView2 SDK 1.0.4402.50. Install the .NET Framework 4.8 build prerequisites and the WebView2 Evergreen runtime on the build machine first. The portable script cannot replace an existing ZIP. When packaging again, pass the same fresh absolute `-OutputDirectory` to `windows/portable.ps1` and `windows/package.ps1`.
 
 `windows/DuskWindow.cs` hosts WebView2 and starts the bundled Node.js process through `windows/desktop.mjs`. The launcher injects `windows/desktop.js` to add **Open folder** and **Restart to update**. Both controls restart the local server. Test the launcher from the repository root after closing any running copy.
 
@@ -92,3 +96,27 @@ Fork the [repository](https://github.com/Sez0x/Dusk), create a focused branch an
 3. From the previous installation, open **Settings → Automatic updates → Check now**. Restart the process and confirm the new version loads.
 
 The updater trusts the official GitHub repository over HTTPS. It takes the runtime paths from a fixed list in `updates.mjs` and compares file sizes and Git blob IDs to one tree snapshot. It does not execute install scripts. Preserve the launcher exports and the file list for older clients. If new runtime files become necessary, plan a compatible migration before publishing. To roll back, publish the last working code with a higher version.
+
+### Prepare release downloads
+
+The download links on GitHub and Draftworks use `releases/latest/download/`. Before marking a release as latest, make sure all five downloads and both checksum files are attached with the names below. The desktop updater does not package the native launchers or the Android app.
+
+The Android build produces the APK. Copy `android/Dusk-Bridge.mjs` from the same reviewed checkout into the release directory separately. After signing and packaging, generate the two checksum files from the final bytes. From the repository root, run this in PowerShell against a fresh staging directory containing the five downloads. Adjust `$out` if you changed the output directory.
+
+```powershell
+$out = (Resolve-Path -LiteralPath '..\release').Path
+$groups = @{
+    'SHA256SUMS.txt' = @('Dusk-Portable.zip', 'Dusk-Setup.exe', 'Dusk-Setup.msi')
+    'Android-SHA256SUMS.txt' = @('Dusk-Android.apk', 'Dusk-Bridge.mjs')
+}
+foreach ($group in $groups.GetEnumerator()) {
+    $lines = foreach ($name in $group.Value) {
+        $file = Join-Path $out $name
+        $hash = Get-FileHash -Algorithm SHA256 -LiteralPath $file -ErrorAction Stop
+        $hash.Hash.ToLowerInvariant() + '  ' + $name
+    }
+    $lines | Out-File -LiteralPath (Join-Path $out $group.Key) -Encoding ascii -NoClobber
+}
+```
+
+The commands leave existing checksum files in place. Use a new staging directory if you need to regenerate them. After publication, download the assets again and [verify them](installation.md#verify-a-download). Check that the published Android signing fingerprint matches the [official certificate](../android/README.md#verify-a-build).

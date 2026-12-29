@@ -65,7 +65,9 @@ A result such as `v22.14.0` meets the requirement. If the command is missing aft
 
 ### Option 1 · Run the extracted files
 
-Download the [GitHub source ZIP](https://github.com/Sez0x/Dusk/archive/refs/heads/main.zip). Extract it completely. On Windows, use **Extract All**. On macOS, double-click the ZIP in Finder. On Linux, use your archive manager. Keep the contents of the extracted directory together.
+Download the [current source ZIP from main](https://github.com/Sez0x/Dusk/archive/refs/heads/main.zip). It includes the desktop source, the Android app and the bridge. The **Source code (zip)** archive automatically attached to v0.2.0 contains the earlier desktop snapshot.
+
+Extract the ZIP completely. On Windows, use **Extract All**. On macOS, double-click the ZIP in Finder. On Linux, use your archive manager. Keep the contents of the extracted directory together.
 
 Open a terminal in the folder containing `dusk.mjs`. This is usually the inner `Dusk-main` folder. Run the following command for a chat session.
 
@@ -77,7 +79,7 @@ Open the address printed by Dusk, normally `http://127.0.0.1:4317`. Keep the ter
 
 ### Option 2 · Install the dusk command
 
-If you use Dusk with several projects, install the command from the extracted source directory. This uses npm's global command location for your Node installation.
+If you use Dusk with several projects, open a terminal in the extracted directory containing `package.json` and `dusk.mjs`. Check `npm --version` first. If npm is missing, you can still use `node dusk.mjs`. To install a global shortcut, run the following command.
 
 ```sh
 npm install -g .

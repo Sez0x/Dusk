@@ -19,11 +19,11 @@ Check one step at a time. You can stop at the first failure.
 | Symptom | What to check |
 | --- | --- |
 | HTTPS address rejected | Remove paths such as `/api` and `/v1`, sign-in details, query strings and fragments. A local HTTP address from desktop Settings will fail on Android. |
-| Cannot verify HTTPS | Use the exact hostname in the certificate. Check the phone clock and server certificate chain. Correct the certificate on the host. |
+| Cannot verify HTTPS | Check the phone clock and use the full hostname printed by Serve. If the browser works but the app fails, check the [Android certificate requirements](servers.md#use-an-existing-private-endpoint). |
 | Redirect blocked or invalid response | A gateway may serve HTML or send requests to a login page. Ask for the direct native Ollama API on the private network. |
 | HTTP 400 or 404 | Refresh a stale model list. Check that the service accepts both `/api/tags` and `/api/chat` at its root. |
 | HTTP 401 or 403 | Check access rules with the operator. Community cannot send custom login headers. Keep the service private. |
-| HTTP 502 | Check the bridge and Ollama terminals. Run the selected model directly on the host, then try a small text request. |
+| HTTP 502 | If the model list works, tap the model name and choose the exact tag that answered the host test. The first entry may only support embeddings. If that tag also fails, check the bridge and Ollama terminals. |
 | Conversation is full | Copy the important parts, choose **New chat** in that mode and send a short summary. Each phone thread holds up to 60 replies and 65,536 characters across both sides of the conversation. |
 | Reply takes too long | Android waits up to three minutes for chat. Warm the model on the host, shorten the prompt or use a smaller model. Check for work already running before resending. |
 | Copy did not appear on Windows | Copy places text on the Android clipboard. Move a reviewed excerpt using a private transfer method. [See a full example](android.md#4-move-a-coding-question-to-the-desktop). |
@@ -62,6 +62,10 @@ Run `node --version` in a new terminal. Install Node.js 22 or newer if needed. I
 ### Cannot find module or file
 
 Check your current directory with `Get-Location` on PowerShell or `pwd` on macOS and Linux. Confirm the ZIP is extracted completely. The launch file, the other modules and the `ui` directory should be together. Quote project paths containing spaces. The project argument must point to an existing directory.
+
+### Android folder or bridge script missing
+
+The automatic **Source code (zip)** archive on the v0.2.0 release predates Android support. For phone access, download [Dusk-Bridge.mjs](https://github.com/Sez0x/Dusk/releases/download/v0.2.0/Dusk-Bridge.mjs) from the release assets. To build the app, use the [complete source](development.md#get-a-working-copy). The Windows portable ZIP is for running the desktop client.
 
 ### Local page unavailable
 

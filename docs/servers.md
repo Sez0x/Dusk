@@ -136,7 +136,7 @@ Follow any HTTPS enablement instructions from Tailscale. Leave the command runni
 ### D. Test from the phone
 
 1. With Tailscale connected on the phone, open that HTTPS address followed by `/api/tags` in its browser. Compare the names with step B. A response with `"models":[]` means the route worked but no eligible model was found.
-2. [Install Dusk for Android](android.md#2-install-the-app), then enter the HTTPS address without `/api/tags`. Tap **Connect**, select a model and send a short Chat message. A working list only checks discovery. A reply confirms the chat route too.
+2. [Install Dusk for Android](android.md#2-install-the-app), then enter the HTTPS address without `/api/tags`. Tap **Connect**, choose the same model and tag that answered in step B and send `Reply with OK` in **Chat**. A working list only checks discovery. A reply confirms the chat route too.
 3. If a step fails, use the [Android connection checklist](troubleshooting.md#android-connection-checklist). The bridge returns HTTP 400 for a model that is no longer available. Refresh the model list. For HTTP 502, repeat the local checks in step B.
 
 To use the same host on Windows, connect locally or via SSH as shown above. Select the same model and start a separate chat. After installing a new text model on the host, tap the model name on the phone and choose **Refresh models**.
@@ -149,7 +149,9 @@ After a reboot, start Ollama, the bridge and Serve again. Confirm both devices a
 
 ## Use an existing private endpoint
 
-**Android requires HTTPS** with a certificate trusted by the phone. Ask the operator for the direct address, such as `https://models.example.org:8443`. Keep the scheme, host and optional port. Leave out paths, credentials, query strings and fragments. The app has no field for an API token and blocks redirects. Use private network access controls.
+**Android requires HTTPS**. Ask the operator for the direct address, such as `https://models.example.org:8443`. Keep the scheme, host and optional port. Leave out paths, credentials, query strings and fragments. The app has no field for an API token and blocks redirects. Use private network access controls.
+
+The certificate must cover the exact hostname and chain to a certificate authority in [Android's system trust store](https://developer.android.com/privacy-and-security/security-config#CustomTrust). A browser can accept a certificate that Dusk rejects. If the server uses a private certificate authority added manually to the phone, ask the operator for a system-trusted endpoint such as Tailscale Serve.
 
 The phone needs two native Ollama routes at the root of that address. An OpenAI-compatible `/v1` address alone will not work. Both routes must return HTTP 200 with one JSON response of at most 2 MiB.
 

@@ -22,6 +22,8 @@ Use the Windows app or the browser interface for these steps. If you only have a
 4. Choose **Use** beside the installed model. Confirm its name in the composer.
 5. In **Chat**, send a small test such as `What does 65 % 60 return in JavaScript?`. A correct answer is 5. The first reply may take longer while the server loads the weights.
 
+If a model is listed but cannot answer, run `ollama run qwen2.5-coder:1.5b "Reply with OK"` on the host, substituting the installed tag you chose. Check the result there before changing the network settings. The installed list can include embedding models that cannot hold a conversation.
+
 ## Supported input formats
 
 ### Ollama name and tag
@@ -35,6 +37,8 @@ Paste `https://ollama.com/library/qwen2.5-coder:1.5b` in **Model name or link** 
 ### Hugging Face GGUF repository
 
 Use the repository homepage in the form `https://huggingface.co/OWNER/REPOSITORY-GGUF`. Replace both uppercase placeholders with the real publisher and repository. Dusk translates that address to an Ollama model reference such as `hf.co/OWNER/REPOSITORY-GGUF`. Ollama handles the download and variant selection.
+
+To request a specific quantization, enter a model reference such as `hf.co/OWNER/REPOSITORY-GGUF:Q4_K_M` in **Model name or link**. Replace the example tag with one the publisher actually provides. Use the short `hf.co/` form for a tagged reference. A full Hugging Face page URL only works for the repository root.
 
 Look for a compatible GGUF file in the repository. The name alone does not guarantee compatibility. See [Hugging Face's Ollama guide](https://huggingface.co/docs/hub/ollama) for supported models and quantization choices. Access to gated repositories depends on the server's setup. Keep access tokens out of Dusk's model input.
 

@@ -36,6 +36,8 @@ Choose the smallest project directory that contains what you need. Dusk skips do
 
 Inspect files for tokens, private keys, customer records, proprietary data and credentials in comments or fixtures. Copy a minimal example into a separate folder and replace sensitive values with placeholders. Check **Settings** and the selected model before sending. Treat a shared model host like any other system with access to your submitted data.
 
+**Filter files** changes which names you see. Previously checked files stay selected even when the filter hides them. Clear the search, check the count and uncheck anything you want to leave out. Choose **Done** to save the selection. The files are read from disk when you send each Code message.
+
 ## Before applying edits
 
 1. Save open editor buffers and make a recoverable copy of the project.
@@ -47,6 +49,6 @@ A proposed edit replaces a complete file. Several approvals are separate writes.
 
 ## Shared computers and remote hosts
 
-Run Dusk as a regular user on a trusted computer. Keep its browser interface local and close it when finished. Use an [SSH tunnel](servers.md) for a separate server. Plain HTTP to another machine can expose prompts and source text in transit. Avoid putting credentials into server URLs or model references.
+Run Dusk as a regular user on a trusted computer. The desktop service listens on `127.0.0.1:4317` with no account login. Other software running on that computer can reach it. Keep it local, avoid shared machines for sensitive projects and stop the process when finished. Use an [SSH tunnel](servers.md#connect-another-machine-over-ssh) for a separate server. Plain HTTP to another machine can expose prompts and source text in transit. Avoid putting credentials into server URLs or model references.
 
 On a shared server, ask the operator about retention and access before sending confidential material. On a portable Windows installation, keep the adjacent `Data` directory private. It contains the WebView2 profile and cached app updates.

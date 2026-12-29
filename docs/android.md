@@ -38,7 +38,7 @@ The app uses internet access to contact the configured server. You do not need t
 ## 3. Connect and send a test message
 
 1. On **Connect to Ollama**, enter the **HTTPS server address** you saved. Remove `/api/tags`. Keep any nonstandard port.
-2. Tap **Connect**. Dusk selects the first available model on a new server. Tap the model name to choose a local text model or **Refresh models**.
+2. Tap **Connect**, then tap the model name beside **Code**. Select the exact name and tag that answered the [host test](servers.md#b-start-the-bridge-on-the-model-host), or the chat model your operator recommends. Dusk selects the first name on a new server. That entry can be an embedding model that cannot answer questions.
 3. If you see **No local models**, install a text model on the host with `ollama pull qwen2.5-coder:1.5b` or ask its operator to install one. Tap **Refresh models** on the phone. Android cannot download models. Cloud entries are hidden.
 4. In **Chat**, type `How many seconds are in one minute?` and tap **Send**. Dusk waits up to three minutes for a complete reply. The first request may take longer while the host loads the model.
 5. Try a follow-up, `And in two minutes?`. The phone sends the active thread with each turn. Tap **Stop** to cancel the wait and keep your draft. The host may still be working, so check before retrying.
@@ -50,7 +50,7 @@ The app uses internet access to contact the configured server. You do not need t
 2. Use **Copy reply** for one answer or **••• → Copy conversation** for all completed questions and answers in the current thread. Review the text and move it through a trusted channel. For example, paste an excerpt into a text file and transfer it over USB.
 3. In the Windows app, select **Open folder** and choose the project. If you [run from source](installation.md#run-from-source), start Dusk with the project directory. Confirm the desktop server in **Settings**, then choose a model under **Models**.
 4. Choose **Code → Choose files**. Select the actual file and choose **Done**. Paste the useful part of the explanation and ask for the change. For this example, ask for two-digit seconds without changing whole minutes.
-5. Read **Before** and **After**. Select **Apply change** only for the files you want. Run your checks locally. The [countdown exercise](workflow.md) includes the source and five tests.
+5. Expand the filename in the desktop reply to read **Before** and **After**. Select **Apply change** only for the files you want. Run your checks locally. The [countdown exercise](workflow.md) includes the source and five tests.
 
 Android Code works with text you paste. It cannot browse the computer, issue a command, approve a change or apply an edit. The desktop retrieves the current file itself.
 

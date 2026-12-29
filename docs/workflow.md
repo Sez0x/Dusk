@@ -69,6 +69,8 @@ A useful answer distinguishes the remainder, which is correctly computed as the 
 
 ## Request one change
 
+Stay in the same **Code** conversation. Select **2 files**, clear the checkbox beside `check.cjs` and choose **Done**. Confirm the button now says **1 file**. This keeps the tests out of the next request and limits proposals to `clock.cjs`. Previous messages may still describe the tests.
+
 ```text
 Fix clock.cjs only. Format the seconds field with exactly two digits.
 Keep the minutes unbounded. Use no dependencies and preserve the export.
@@ -82,13 +84,19 @@ const remainder = String(seconds % 60).padStart(2, '0')
 return Math.floor(seconds / 60) + ':' + remainder
 ```
 
-A solution that wraps minutes at 60 will fail the last case. A solution that edits the expected values changes the specification. Choose **Apply change** for `clock.cjs` only if you agree with the full replacement. Leave unrelated proposals unapplied. If the file has changed in your editor since the proposal, ask for a fresh review.
+A solution that wraps minutes at 60 will fail the last case. Choose **Apply change** for `clock.cjs` only if you agree with the full replacement. Look for **Applied to clock.cjs**. If you disagree, leave it unapplied and describe the correction you want. If the file has changed in your editor since the proposal, save the file and ask for a fresh review.
 
 ## Verify and recover
 
 In a terminal in `dusk-countdown`, run `node check.cjs` again and look for `All five cases passed`. If the global command is still running in your first terminal, use another one. If a test fails, share the specific assertion and ask for a smaller correction. To reset the exercise, copy the original function back into `clock.cjs`.
 
 For a real repository, start with a backup or a commit you can return to. Check `git status --short` before and after the task, inspect `git diff`, and open new files separately. A regular diff omits untracked files. Keep unrelated changes separate and run your project's checks before committing.
+
+## Return to an earlier conversation
+
+On desktop, open the sidebar and select the conversation by its first message. If the sidebar is hidden, choose **Open navigation** at the top left. An earlier Code thread restores its own file selection, while the model picker keeps the current model. Check both before sending a follow-up. The sidebar history lasts only for this session.
+
+To start a separate task, choose **New chat**, then **Chat** or **Code**. To continue on a phone, transfer only the text you want to share. [See what each device remembers](privacy.md#what-happens-when-you-clear-a-chat).
 
 ## Working on larger projects
 
