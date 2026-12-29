@@ -8,7 +8,7 @@
   <a href="docs/development.md">Contribute</a>
 </p>
 
-**Dusk Community** is an open-source coding assistant for [Ollama](https://ollama.com/). Run a model on your computer or a server you control. Ask questions in Chat, then switch to Code to share specific files and review the proposed changes against the originals.
+**Dusk Community** is an open-source coding assistant for [Ollama](https://ollama.com/). Run a model on your computer or a server you control. On desktop, choose project files and review proposed changes. On Android, ask questions or paste code snippets. Both devices can use the same models, with separate conversations.
 
 ## Windows downloads
 
@@ -50,13 +50,11 @@ cd Dusk
 node dusk.mjs
 ```
 
-Using the ZIP? Extract it, open a terminal in the folder containing `dusk.mjs` and run `node dusk.mjs`.
+Using the [main ZIP](https://github.com/Sez0x/Dusk/archive/refs/heads/main.zip)? Extract it, open a terminal in the folder containing `dusk.mjs` and run `node dusk.mjs`. Choose this archive for the full source including Android. The automatic source archive on the v0.2.0 release predates the Android app.
 
-1. Open the address printed in your terminal, usually **http://127.0.0.1:4317**.
+1. Open the address printed in your terminal, usually **http://127.0.0.1:4317**. If Ollama runs on another machine, [connect to your server](docs/servers.md) in **Settings** first.
 2. In **Models**, choose **Use** beside an installed model. To download one, enter `qwen2.5-coder:1.5b`, click **Pull model**, then **Use**.
 3. In **Chat**, ask a question. Try `Why does 65 % 60 return 5?`
-
-If your model runs on another machine, [connect to your server](docs/servers.md) in **Settings**.
 
 ![Dusk model catalog and settings showing a local Ollama server and update status](docs/models.png)
 
