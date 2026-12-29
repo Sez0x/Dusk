@@ -62,8 +62,20 @@ Use a focused project folder. Selecting your entire home directory as the projec
 
 Save any answers you want to keep before reloading the browser. Stop the local process with **Ctrl+C**, restart it with the new path and reopen the printed address. Confirm the intended project and server before sending files. Stopping Dusk leaves Ollama and your downloaded models in place.
 
-## Update or uninstall
+## Automatic updates
 
-For a ZIP update, extract a fresh copy into a separate directory and run it directly to verify it works. If you installed a global command, run `npm install -g .` from the new directory and confirm the command launches before retiring the old copy. Keep projects separate from Dusk's source files.
+If you have Dusk Community 0.1.0, [download a fresh ZIP](https://github.com/Sez0x/Dusk/archive/refs/heads/main.zip) once. Extract it into a separate folder. Run it from there, or reinstall the global command from the new folder.
 
-To remove the global command, run `npm uninstall -g dusk-community`. For a source-only installation, close Dusk and remove just its extracted directory after checking it contains no project work. Changes applied to your project remain there.
+From 0.2.0 onwards, Dusk checks the official Sez0x/Dusk main branch at launch and every four hours. It downloads a higher stable package version into a separate folder under your home directory, `~/.dusk-community/updates/`. On Windows this is `%USERPROFILE%\.dusk-community\updates`. The source folder, project files and Ollama models stay in place.
+
+Fast downloads take effect on launch. If the check takes longer than three seconds or an update arrives during a session, Dusk keeps running. Look in **Settings → Automatic updates** for the active version or choose **Check now**. When an update is ready, save any chat text you need, stop the terminal process with **Ctrl+C**, and start Dusk again with the same command.
+
+If GitHub is unreachable, Dusk uses the last usable cached version or your original copy. Use **Check now** when your connection returns. If GitHub limits requests, wait before retrying.
+
+## Run a specific copy
+
+To skip GitHub and all cached versions, run `node dusk.mjs --no-update` or set the environment variable `DUSK_NO_UPDATE=1`. You can add a project path after the flag. Use this mode when developing Dusk or if you prefer to review changes yourself before running them.
+
+## Uninstall
+
+Stop Dusk first. You can remove the cached copies in `~/.dusk-community/updates/` separately. To remove the global command, run `npm uninstall -g dusk-community`. For a source-only installation, close Dusk and remove just its extracted directory after checking it contains no project work. Changes applied to your project remain there.

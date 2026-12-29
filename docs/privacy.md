@@ -7,6 +7,7 @@ The Dusk website hosts documentation. The app itself runs on the computer where 
 - **Browser** displays replies, file names and proposed changes. Conversation history lives in the tab and is lost on reload. Copy anything you need to keep before closing it.
 - **Local Dusk process** serves the interface, lists eligible files under the selected project, reads files for Code requests and keeps pending proposals in memory. Starting without a project disables project editing.
 - **Ollama server** receives the selected model name, messages and, for Code requests, selected relative paths and full file contents. Earlier conversation turns may include snippets or summaries of files you have since deselected. Start a new chat before changing topics or handling different data.
+- **GitHub** receives automatic update requests for the public Sez0x/Dusk repository, including your network address. These requests contain no prompts, model choices, project paths or project files. Automatic updates run code published on the official main branch. Use `node dusk.mjs --no-update` to disable checks and cached releases.
 - **Model registries** receive download requests from the model host during pulls. Check the origin and terms of the model you intend to use.
 - **Project directory** receives an approved file replacement when you choose **Apply change**. Ending a chat does not undo a saved change.
 

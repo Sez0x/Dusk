@@ -19,6 +19,7 @@ Open `http://127.0.0.1:4317` to inspect the interface. For a live model test, fi
 
 - `dusk.mjs` implements the command-line entry point, local HTTP server and dispatch for the browser API. The exported `createDusk(directory)` builds a server without binding it, so tests can use their own local port.
 - `ollama.mjs` owns the curated catalog, model reference parsing, server address checks, request timeouts, installed model filtering and structured coding responses.
+- `updates.mjs` checks the official GitHub tree, stages verified runtime files and selects a cached release at launch.
 - `project.mjs` implements the workspace traversal, text selection, proposal tracking and reviewed file writes.
 - `ui/index.html`, `ui/style.css` and `ui/app.js` implement the browser client. Reload after a browser change. Restart the Node process after a server change.
 - `docs/` holds the Markdown guides. Use relative links between guides so they work both in the repository and on the documentation site.
@@ -29,6 +30,7 @@ The browser talks to the local Node process. The Node process calls Ollama. An i
 
 The local API uses JSON POST requests under `/api/` with the `X-Dusk: 1` header. It is an internal browser interface and can change between releases. Keep it bound to loopback. Host and browser-origin checks expect the exact printed address.
 
+- `updates` returns the running version, status and any staged version. Pass `{"check":true}` to request a fresh check.
 - `state` returns the current project name, server, installed models and catalog.
 - `connect` validates the supplied server origin and checks Ollama's model list before committing a change.
 - `pull` normalizes the model reference, requests the download and refreshes the list.
@@ -54,3 +56,11 @@ For a manual check after changes to the file workflow, try the following.
 ## Contribute a change
 
 Fork the [repository](https://github.com/Sez0x/Dusk), create a focused branch and add a test for the behavior you are changing. Update the relevant guide if a label, limit or setup step changes. In the pull request, explain the problem, how to reproduce it, the expected behavior and the tests you ran. For interface changes, use screenshots of a disposable project with synthetic prompts. Leave machine-specific configuration, model files and private conversations out of commits.
+
+## Publish an update
+
+1. Run `node --test` and start the working tree with `node dusk.mjs --no-update`. Check Settings, chat and a disposable project.
+2. Review every runtime change. Bump the stable `major.minor.patch` version in `package.json` and push the tested code and version together to `main`. Documentation-only commits can leave the version alone. Never reuse a published version.
+3. From the previous installation, open **Settings → Automatic updates → Check now**. Restart the process and confirm the new version loads.
+
+The updater trusts the official GitHub repository over HTTPS. It takes the runtime paths from a fixed list in `updates.mjs` and compares file sizes and Git blob IDs to one tree snapshot. It does not execute install scripts. Preserve the launcher exports and the file list for older clients. If new runtime files become necessary, plan a compatible migration before publishing. To roll back, publish the last working code with a higher version.
