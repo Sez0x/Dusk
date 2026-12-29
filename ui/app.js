@@ -142,10 +142,54 @@ for (const mode of ['chat', 'code']) {
 function openDialog(id) {
   if (mobile.matches) closeNav();
   $(id).showModal();
+  if (id === 'settings') updateStatus();
 }
 $('status').onclick = $('settingsNav').onclick = () => openDialog('settings');
 $('modelsNav').onclick = () => openDialog('models');
 $('start').onclick = () => openDialog(connected ? 'models' : 'settings');
+
+// Read local status independently of chat and Ollama. Only the button requests a new check.
+let readingUpdates = false, updateTimer;
+async function updateStatus(check = false) {
+  if (readingUpdates) return;
+  readingUpdates = true;
+  clearTimeout(updateTimer);
+  const button = $('checkUpdates');
+  button.disabled = true;
+  if (check) {
+    $('updateNote').classList.remove('ready');
+    note('updateNote', 'Checking for updates…');
+  }
+  try {
+    const { version, status, available } = await request('updates', check ? { check: true } : {});
+    const messages = {
+      checking: 'Checking for updates…',
+      current: 'Dusk is up to date.',
+      offline: 'Couldn’t reach the update server. Check your connection and try again.',
+      ready: `Dusk ${available} is ready. The update will load the next time you start Dusk.`,
+      disabled: 'Automatic updates are turned off.',
+      failed: 'The update failed. Your current version is unchanged.'
+    };
+    const ready = status === 'ready';
+    $('version').textContent = 'v' + version;
+    $('updateBadge').hidden = !ready;
+    if (ready) $('openNav').setAttribute('aria-description', 'Update ready in Settings');
+    else $('openNav').removeAttribute('aria-description');
+    $('updateNote').classList.toggle('ready', ready);
+    note('updateNote', messages[status], status === 'failed');
+    button.disabled = status === 'checking' || status === 'disabled';
+    if (status === 'checking') updateTimer = setTimeout(updateStatus, $('settings').open ? 2000 : 10000);
+    else if (status !== 'disabled') updateTimer = setTimeout(updateStatus, 60000);
+  } catch {
+    $('updateNote').classList.remove('ready');
+    note('updateNote', 'Couldn’t read the update status. Try again.', true);
+    button.disabled = false;
+  } finally {
+    readingUpdates = false;
+  }
+}
+$('checkUpdates').onclick = () => updateStatus(true);
+updateStatus();
 
 function models(list, preferred = $('model').value) {
   installed = list;

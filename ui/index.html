@@ -21,7 +21,7 @@
     <button id="modelsNav" data-icon="models">Models</button>
     <div class="section">This session</div>
     <nav id="history" aria-label="Conversation history"></nav>
-    <button id="settingsNav" data-icon="settings">Settings</button>
+    <button id="settingsNav" data-icon="settings">Settings<span id="updateBadge" hidden>Update ready</span></button>
   </aside>
   <main>
     <header>
@@ -63,6 +63,12 @@
     <div class="section">Project</div>
     <div id="project"></div>
     <p id="connectionNote" role="status"></p>
+    <div class="section">Automatic updates</div>
+    <div class="row">
+      <div>Dusk Community <span id="version"></span></div>
+      <button type="button" class="secondary" id="checkUpdates" aria-describedby="updateNote" disabled>Check now</button>
+    </div>
+    <p id="updateNote" role="status"></p>
   </dialog>
   <dialog id="models" aria-labelledby="modelsTitle">
     <div class="row"><h2 id="modelsTitle">Models</h2><button data-close data-icon="x" aria-label="Close"></button></div>
