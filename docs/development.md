@@ -40,6 +40,19 @@ The local API uses JSON POST requests under `/api/` with the `X-Dusk: 1` header.
 
 Ollama requests go to `/api/tags`, `/api/pull` and `/api/chat`. Both pull and chat request a single complete response. Code requests include a schema asking for an explanation and an array of edits. Each edit identifies an exact selected path and supplies the complete replacement in `after`. A model reply alone cannot write a file.
 
+## Android client and bridge
+
+See the [Android build instructions](../android/README.md) for the JDK, Android SDK and signing workflow. The phone is a native client. `DuskActivity.java` owns the two in-memory conversations, model picker and saved connection. `ServerAddress.java` checks the origin and eligible names. `Ollama.java` performs HTTPS requests. `NightSky.java` draws the header.
+
+The optional `android/Dusk-Bridge.mjs` runs as a separate process on the model host. It listens on `127.0.0.1:11436`. Put [private HTTPS access controls](servers.md#connect-android-over-private-https) in front of it. It has no password or user database.
+
+- `GET /api/tags` returns local model names. Entries marked remote and cloud tags are filtered out.
+- `POST /api/chat` takes an installed model name, text messages with roles and content, and `stream: false`. The bridge reconstructs that limited request and sends it to loopback Ollama on port 11434. Its response carries the assistant text.
+- Requests carrying an Origin header are rejected. The bridge has no desktop project, update, model management or tool endpoints. Keep the desktop on a direct or tunneled Ollama connection for those desktop features.
+- `node --test android/bridge.test.mjs` exercises discovery, request filtering and reply handling with a simulated upstream.
+
+Before shipping a new APK, test a new installation, a returning connection, a failed certificate, an empty model list and a successful Chat and Code turn. Check that **Stop** ignores a late reply, that switching servers clears context and that **Forget server** removes saved preferences. Increment the Android version code, sign with the same release identity and publish new checksums with the APK and bridge.
+
 ## Testing changes
 
 Run `node --test` from the repository root. For new tests, use temporary directories and synthetic model responses so contributors can run them without downloading weights. Keep live integration checks separate and document the model and version used.

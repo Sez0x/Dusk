@@ -13,6 +13,16 @@ The Dusk website hosts documentation. The app itself runs on the computer where 
 
 Dusk filters cloud-tagged and remote entries from the Ollama list. The server operator still controls how requests are handled, logged or forwarded. If data must stay on one machine, use a local model on a local instance you administer and verify its configuration. An address on loopback can also lead to a remote server through a tunnel.
 
+## On an Android phone
+
+The Community APK starts without a server address. A successful connection saves the HTTPS address and selected model in private app preferences. The phone requests the installed list when reconnecting. It keeps Chat and Code text and drafts in memory. It sends the active thread and your new message for each reply. Android Code includes only the text you provide and the app's coding instructions.
+
+- **New chat** clears the current mode. **Forget server** removes the stored connection and clears both threads and drafts. Neither removes a copy made elsewhere.
+- **Copy conversation** places completed turns from that mode on the system clipboard. Other software, a connected keyboard or clipboard sync may handle copied text. Transfer only what you intend to share.
+- **Setup guide** opens the Draftworks site in your browser. The public app has no built-in account, desktop pairing, automatic chat sync, project folder access or background APK updater.
+- A private HTTPS relay terminates TLS at the proxy. The host operator controls that proxy, the bridge and Ollama. Review their logging policy. The supplied bridge does not write prompts or replies to disk. Network access rules are the authentication boundary.
+- If a phone is lost, revoke its access with the private network administrator. Clear the saved address before handing a device to someone else.
+
 ## Before selecting files
 
 Choose the smallest project directory that contains what you need. Dusk skips dot-prefixed entries, symbolic links, files with multiple hard links and common dependency or output directories such as `node_modules`, `vendor`, `dist`, `build` and `target`. The file picker uses a supported-name and extension list. These rules do not detect secrets inside ordinary source files or implement your repository's ignore rules.

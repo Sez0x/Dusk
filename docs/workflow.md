@@ -2,6 +2,12 @@
 
 Try a small change you can verify without trusting the model's explanation. In this example a countdown displays 65 seconds as `1:5`. The intended output is `1:05`. The example uses Node.js and a throwaway folder so you can inspect the entire change.
 
+## Start on Android or desktop
+
+On a phone, open [Dusk for Android](android.md) and try the question in **Code** with the `clock` function below. Ask what happens when the remainder is less than ten. **Copy reply** lets you transfer the explanation to your computer. Create the files and run the checks on that computer.
+
+In the Windows app, **Open folder** starts a fresh session. Select the sample project after creating it. The test commands below require a `node` command in your terminal even when the app itself uses the bundled runtime.
+
 ## Make a sample project
 
 In a terminal on the computer where you edit code, create an empty folder and enter it.

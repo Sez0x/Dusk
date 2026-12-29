@@ -2,6 +2,16 @@
 
 The browser combines a small built-in catalog with the installed models reported by your current Ollama server. A catalog entry is a suggestion you can download. An installed entry is available to select. Changing servers can change the installed list.
 
+## Share a model between Android and desktop
+
+Pull a model once on the computer that runs Ollama. For example, run `ollama pull qwen2.5-coder:1.5b` there, or use **Models** on a desktop connected to that computer's full Ollama API. Check the exact tag with `ollama list`.
+
+1. On Android, tap the model name beside **Code**, then **Refresh models**. Select the installed tag. The phone downloads the list and sends text for generation. The weights stay on the host.
+2. On desktop, reconnect to the same Ollama instance in **Settings**, open **Models** and choose **Use** for that tag. A PC on an SSH tunnel can reach the same host as a phone using a private HTTPS address.
+3. Send a short prompt from each device. Replies can differ. Choosing a model on one device leaves the other device's selection alone.
+
+If a model disappears, check the host and refresh before sending more work. Android saves the selected name. If it becomes unavailable, check which model is shown after refresh. Switching models within a thread can send previous messages to the newly chosen model. Start a new chat to keep the contexts separate.
+
 ## Pull your first model
 
 1. Check the server address in **Settings**. Model storage and inference use that machine.

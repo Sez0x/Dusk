@@ -2,7 +2,39 @@
 
 Dusk runs on the computer that holds your project. Run [Ollama](https://ollama.com/download) on the same computer or [a separate server](servers.md). Only the model host needs the model weights.
 
+## Choose a device
+
+- **Windows x64** users can start with the EXE below. If you only want a portable copy, use the ZIP.
+- **Android 8.0 or newer** users can [download the APK](https://github.com/Sez0x/Dusk/releases/latest/download/Dusk-Android.apk) and follow the [phone setup guide](android.md). Set up a private HTTPS route to the model host first.
+- **macOS, Linux and development** users can [run from source](#run-from-source). One model host can serve several clients.
+
+## Verify a download
+
+Get the package and matching checksum file from the **same** [GitHub release](https://github.com/Sez0x/Dusk/releases/latest). Use `SHA256SUMS.txt` for Windows packages or `Android-SHA256SUMS.txt` for the APK and bridge. In the download directory, run the command for your platform. Replace the filename with the exact file you downloaded.
+
+Windows PowerShell
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\Dusk-Android.apk
+```
+
+macOS
+
+```sh
+shasum -a 256 Dusk-Android.apk
+```
+
+Linux
+
+```sh
+sha256sum Dusk-Android.apk
+```
+
+Compare all 64 hexadecimal characters with the line for your filename, ignoring case. A match checks the copy against the published file. Obtain both from the official repository. If they differ, stop and check the release and filename before trying a fresh download.
+
 ## Windows desktop app
+
+The Windows installers in 0.2.0 are unsigned. If Windows or a managed device blocks setup, review the source and your device policy. Keep security checks enabled.
 
 Choose one Windows x64 download. All three include Node.js. They use the Microsoft Edge WebView2 Runtime and .NET Framework 4.8 on Windows. If the runtime is missing, install [WebView2 Evergreen](https://developer.microsoft.com/microsoft-edge/webview2/).
 
@@ -78,7 +110,15 @@ Use a focused project folder. Selecting your entire home directory as the projec
 
 Save any answers you want to keep before reloading the browser. Stop the local process with **Ctrl+C**, restart it with the new path and reopen the printed address. Confirm the intended project and server before sending files. Stopping Dusk leaves Ollama and your downloaded models in place.
 
+## Desktop restart checklist
+
+1. Save useful replies and review pending edits before switching projects or updating. On Windows, **Open folder** restarts the project session. The source version needs a new command with the folder path.
+2. On relaunch, check **Settings → Ollama server**. The desktop starts with its local default. Reconnect the SSH tunnel and select the remote address again if needed.
+3. Open **Models** and check the name in the composer. Confirm the project before selecting files. The phone reconnects independently to its saved HTTPS address.
+
 ## Automatic updates
+
+These automatic updates apply to the desktop core and web interface. [Update Android manually](android.md#updates-and-removal). To update the optional bridge, stop Serve and the bridge, verify the newer script and restart both.
 
 If you have Dusk Community 0.1.0, [download a fresh ZIP](https://github.com/Sez0x/Dusk/archive/refs/heads/main.zip) once. Extract it into a separate folder. Run it from there, or reinstall the global command from the new folder.
 

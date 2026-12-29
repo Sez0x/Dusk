@@ -2,6 +2,43 @@
 
 Start with a short Chat prompt and no files. Once that works, try Code with a single small file. This separates connection and model issues from file access and editing problems.
 
+## Android connection checklist
+
+Check one step at a time. You can stop at the first failure.
+
+1. **Host** · Run `ollama list` and try `ollama run qwen2.5-coder:1.5b "Reply with OK"` using an installed model name. If the host cannot produce an answer, check the model and available memory there first.
+2. **Bridge** · If you followed [Server setup](servers.md#connect-android-over-private-https), visit `http://127.0.0.1:11436/api/tags` on the model host. If 11434 works and 11436 fails, check the terminal running `node Dusk-Bridge.mjs`. Restart the bridge if needed.
+3. **Private route** · On the host check `tailscale serve status`. On the phone connect Tailscale, then open the displayed HTTPS address with `/api/tags` appended. Check both the full hostname and port. A sleeping host, blocked port, different tailnet or disconnected VPN can interrupt access even on home Wi-Fi.
+4. **App** · In **Server settings**, use only the HTTPS address and port. Tap **Connect**. If you get an empty list, install a local text model on the host, tap the model picker and choose **Refresh models**.
+5. **Generation** · Send a short question in a new Chat. A working list tests discovery. A reply also tests the chat route, model load and time limit.
+
+### What the phone message means
+
+| Symptom | What to check |
+| --- | --- |
+| HTTPS address rejected | Remove paths such as `/api` and `/v1`, sign-in details, query strings and fragments. A local HTTP address from desktop Settings will fail on Android. |
+| Cannot verify HTTPS | Use the exact hostname in the certificate. Check the phone clock and server certificate chain. Correct the certificate on the host. |
+| Redirect blocked or invalid response | A gateway may serve HTML or send requests to a login page. Ask for the direct native Ollama API on the private network. |
+| HTTP 400 or 404 | Refresh a stale model list. Check that the service accepts both `/api/tags` and `/api/chat` at its root. |
+| HTTP 401 or 403 | Check access rules with the operator. Community cannot send custom login headers. Keep the service private. |
+| HTTP 502 | Check the bridge and Ollama terminals. Run the selected model directly on the host, then try a small text request. |
+| Reply takes too long | Android waits up to three minutes for chat. Warm the model on the host, shorten the prompt or use a smaller model. Check for work already running before resending. |
+| Copy did not appear on Windows | Copy places text on the Android clipboard. Move a reviewed excerpt using a private transfer method. [See a full example](android.md#4-move-a-coding-question-to-the-desktop). |
+
+### APK will not install or update
+
+Check **Android version** in the phone's About screen. Use Android 8.0+ and a complete, [verified APK](installation.md#verify-a-download). Check free storage and the permission for the app opening the file. Organisation-managed phones may block installing apps from downloads.
+
+A self-built app can have a different signing identity. Android may reject that update or an older build. Confirm you have the official Community download and save important text before removing an installation. Never uninstall another app simply because the APK names look similar.
+
+## Windows setup and startup
+
+- **Setup already ran** · Search the Start menu for **Dusk Community**. The EXE and MSI install the same app. You only need one.
+- **Blank or missing window** · Check the [WebView2 runtime and framework requirements](installation.md#windows-desktop-app). Close any Dusk session you started in a terminal before reopening the Windows app.
+- **Portable version fails** · Extract the entire ZIP to a writable directory. Keep the runtime, app files and `portable.txt` together. Launch **Dusk Community.exe** outside the ZIP. Download a fresh package into a new folder if files are missing.
+- **Wrong model after a restart** · Check the server in Settings again. The desktop process begins with local Ollama. An SSH tunnel and a custom server selection need to be restored independently.
+- **An update is ready** · Copy the replies you need and finish reviewing changes. Use **Restart to update** in the Windows app, or stop and relaunch the source command. Check the version again in Settings.
+
 ## Dusk will not start
 
 ### Node or dusk is missing
