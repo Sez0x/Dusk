@@ -18,7 +18,7 @@
 | [MSI installer](https://github.com/Sez0x/Dusk/releases/latest/download/Dusk-Setup.msi) | Install the same app through Windows Installer. |
 | [Portable ZIP](https://github.com/Sez0x/Dusk/releases/latest/download/Dusk-Portable.zip) | Extract the folder and run **Dusk Community.exe** without installing. |
 
-All three include Node.js. Start [Ollama](https://ollama.com/download) locally or connect to a server in **Settings**. Open **Models** to choose a model. To edit code, select **Open folder** before starting a conversation.
+All three include Node.js. Start [Ollama](https://ollama.com/download) on the computer that will run your model. For code edits, select **Open folder** first. That starts a fresh session with the local server address. If Ollama runs elsewhere, [connect to your server](docs/servers.md) in **Settings** after opening the folder. Then choose a model in **Models**.
 
 [Release notes and checksums](https://github.com/Sez0x/Dusk/releases/latest) · [Source ZIP](https://github.com/Sez0x/Dusk/archive/refs/heads/main.zip) · [Installation guide](docs/installation.md)
 
@@ -62,13 +62,13 @@ If your model runs on another machine, [connect to your server](docs/servers.md)
 
 ## Review your first edit
 
-In the desktop app, select **Open folder**. If you started Dusk in a terminal, stop it with **Ctrl+C** and restart it with your project path.
+In the Windows app, select **Open folder** if you have not already opened the project. If you started Dusk in a terminal, stop it with **Ctrl+C** and restart it with your project path.
 
 ```sh
 node dusk.mjs "../my-project"
 ```
 
-Choose **Code → Choose files**, select the relevant files and describe one change. In the [countdown tutorial](docs/workflow.md), the timer shows `1:5` instead of `1:05`. Dusk proposes a fix you can check against five test cases.
+Check the project and server in **Settings**, then confirm the model. Choose **Code → Choose files**, select the relevant files, choose **Done** and describe one change. In the [countdown tutorial](docs/workflow.md), the timer shows `1:5` instead of `1:05`. Dusk proposes a fix you can check against five test cases.
 
 ![Example session showing the original clock function, a proposed fix using padStart and the Apply change button](docs/review.png)
 
@@ -84,7 +84,7 @@ Read the full **After** text before choosing **Apply change**. You approve each 
 
 ### Desktop automatic updates
 
-Starting with **0.2.0**, Dusk checks this repository at launch and every four hours while running. A higher stable version on `main` downloads automatically. If a session is already open, restart Dusk to use the new version without interrupting your work.
+Starting with **0.2.0**, Dusk checks this repository at launch and every four hours while running. A higher stable version on `main` downloads automatically. If an update arrives while you work, finish reviewing edits and save any replies you need before restarting. Restarting clears the session.
 
 **Settings → Automatic updates** shows the running version and a **Check now** button. The app updates its core and interface. Download a fresh Windows package for changes to the native launcher or Node.js runtime. Run `node dusk.mjs --no-update` to use only your local source. [Installation, updates and recovery](docs/installation.md)
 
