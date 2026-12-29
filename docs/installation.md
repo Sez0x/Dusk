@@ -1,6 +1,22 @@
 # Install and update Dusk
 
-Dusk runs on the computer that holds your project. Its interface opens in your browser. The computer running the model can be the same machine or [a separate Ollama server](servers.md). You need a browser and Node.js on the project computer. Only the model host needs the model weights.
+Dusk runs on the computer that holds your project. Run [Ollama](https://ollama.com/download) on the same computer or [a separate server](servers.md). Only the model host needs the model weights.
+
+## Windows desktop app
+
+Choose one Windows x64 download. All three include Node.js. They use the Microsoft Edge WebView2 Runtime and .NET Framework 4.8 on Windows. If the runtime is missing, install [WebView2 Evergreen](https://developer.microsoft.com/microsoft-edge/webview2/).
+
+- [EXE setup](https://github.com/Sez0x/Dusk/releases/latest/download/Dusk-Setup.exe) installs Dusk Community for your Windows account. Open it from the Start menu.
+- [MSI setup](https://github.com/Sez0x/Dusk/releases/latest/download/Dusk-Setup.msi) installs the same app through Windows Installer. You only need one installer.
+- [Portable ZIP](https://github.com/Sez0x/Dusk/releases/latest/download/Dusk-Portable.zip) needs no installation. Extract the entire archive to a writable folder and open **Dusk Community.exe**. Keep the files together. The portable app stores its browser profile and cached updates in the adjacent **Data** folder.
+
+Open **Models** and select an installed model or download one. For Code mode, choose **Open folder** before starting your conversation. Changing folders starts a fresh session. Choose **Code → Choose files** to control which files the model receives.
+
+Use **Settings → Automatic updates** to check the app version. Restart Dusk when a new version is ready. Core and interface updates download automatically. Changes to the Windows launcher or bundled Node.js runtime require a new installer or portable ZIP. Remove installed copies through **Windows Settings → Apps → Installed apps**.
+
+## Run from source
+
+The following instructions are for the source ZIP or a Git checkout on Windows, macOS or Linux. This version opens in a browser.
 
 ## Check your tools
 
