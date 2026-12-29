@@ -1,7 +1,7 @@
 [![Dusk Community by Draftworks. Code with your own AI.](docs/dusk.png)](https://draftworks.online/dusk/)
 
 <p align="center">
-  <strong><a href="https://github.com/Sez0x/Dusk/archive/refs/heads/main.zip">Download ZIP</a></strong> &nbsp; · &nbsp;
+  <strong><a href="https://github.com/Sez0x/Dusk/releases/latest/download/Dusk-Setup.exe">Download for Windows</a></strong> &nbsp; · &nbsp;
   <a href="https://draftworks.online/dusk/docs/">Documentation</a> &nbsp; · &nbsp;
   <a href="docs/workflow.md">Try a coding task</a> &nbsp; · &nbsp;
   <a href="docs/development.md">Contribute</a>
@@ -9,7 +9,19 @@
 
 **Dusk Community** is an open-source coding assistant for [Ollama](https://ollama.com/). Run a model on your computer or a server you control. Ask questions in Chat, then switch to Code to share specific files and review the proposed changes against the originals.
 
-## Quick start
+## Windows downloads
+
+| Windows x64 | Choose this if you want to… |
+| --- | --- |
+| **[EXE installer](https://github.com/Sez0x/Dusk/releases/latest/download/Dusk-Setup.exe)** | Install Dusk Community and launch it from the Start menu. |
+| [MSI installer](https://github.com/Sez0x/Dusk/releases/latest/download/Dusk-Setup.msi) | Install the same app through Windows Installer. |
+| [Portable ZIP](https://github.com/Sez0x/Dusk/releases/latest/download/Dusk-Portable.zip) | Extract the folder and run **Dusk Community.exe** without installing. |
+
+All three include Node.js. Start [Ollama](https://ollama.com/download) locally or connect to a server in **Settings**. Open **Models** to choose a model. To edit code, select **Open folder** before starting a conversation.
+
+[Release notes and checksums](https://github.com/Sez0x/Dusk/releases/latest) · [Source ZIP](https://github.com/Sez0x/Dusk/archive/refs/heads/main.zip) · [Installation guide](docs/installation.md)
+
+## Run from source on Windows, macOS or Linux
 
 Install [Node.js 22 or newer](https://nodejs.org/en/download) and start [Ollama](https://ollama.com/download). Dusk runs directly from source, with no npm dependencies or build step.
 
@@ -31,7 +43,7 @@ If your model runs on another machine, [connect to your server](docs/servers.md)
 
 ## Review your first edit
 
-Stop Dusk with **Ctrl+C**. Restart it with the path to a project you want to work on.
+In the desktop app, select **Open folder**. If you started Dusk in a terminal, stop it with **Ctrl+C** and restart it with your project path.
 
 ```sh
 node dusk.mjs "../my-project"
@@ -51,7 +63,7 @@ Read the full **After** text before choosing **Apply change**. You approve each 
 
 Starting with **0.2.0**, Dusk checks this repository at launch and every four hours while running. A higher stable version on `main` downloads automatically. If a session is already open, restart Dusk to use the new version without interrupting your work.
 
-**Settings → Automatic updates** shows the running version and a **Check now** button. Run `node dusk.mjs --no-update` to use only your local source. [Installation, updates and recovery](docs/installation.md)
+**Settings → Automatic updates** shows the running version and a **Check now** button. The app updates its core and interface. Download a fresh Windows package for changes to the native launcher or Node.js runtime. Run `node dusk.mjs --no-update` to use only your local source. [Installation, updates and recovery](docs/installation.md)
 
 ## Documentation
 
