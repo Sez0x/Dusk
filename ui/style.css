@@ -1,0 +1,87 @@
+* {box-sizing:border-box}
+:root {color-scheme:dark; --bg:#0e1116; --panel:#171c23; --line:#2a3039; --soft:#93a1b1; --blue:#7ec2ff; --ink:#e8edf4}
+body {background:var(--bg); color:var(--ink); margin:0; display:flex; height:100vh; height:100dvh; font:14px/1.55 system-ui,sans-serif}
+button,textarea,select,input {font:inherit; color:inherit; border:none; background:none; min-width:0}
+button,select {cursor:pointer; padding:7px 10px; border-radius:9px; color:#c2cbd6}
+button,.row,header,.brand {display:flex; align-items:center; gap:9px}
+button {justify-content:center; transition:background .13s ease}
+button:hover,select:hover,button[aria-pressed=true],.secondary {background:#232a34; color:white}
+button[aria-pressed=true] svg {color:var(--blue)}
+button:disabled,select:disabled {opacity:.5; cursor:default}
+:focus-visible {outline:2px solid var(--blue); outline-offset:1px}
+button.primary {background:var(--blue); color:#07192c; font-weight:600; flex-shrink:0}
+button.primary:hover {background:#a4d4ff}
+svg {flex:none}
+aside {display:flex; flex-direction:column; border-right:1px solid var(--line); padding:0 12px 14px; width:235px; flex-shrink:0; background:#0c0f14}
+.brand {padding-left:10px; font-size:18px; font-weight:650; letter-spacing:-.5px; height:60px; margin-bottom:12px}
+aside button {justify-content:start}
+.brand button,.row > :last-child {margin-left:auto}
+.section {margin:25px 0 9px; font-size:12px; font-weight:600; color:var(--soft)}
+aside .section {padding-left:10px}
+nav {flex:1; min-height:0; overflow-y:auto}
+nav button {display:block; width:100%; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+#openNav,#shade,.collapsed aside {display:none}
+.collapsed #openNav {display:flex}
+main {display:flex; flex-direction:column; min-width:0; flex:1}
+header {padding:11px 16px; gap:4px}
+#status {margin-left:auto; font-size:13px; color:var(--soft)}
+#status:before {content:""; width:7px; height:7px; border-radius:50%; background:#ebbd78}
+#status.online:before {background:#6bddb7}
+#log {overflow-y:auto; flex:auto; display:flex; flex-direction:column}
+.column {width:min(calc(100% - 36px),760px); margin:0 auto}
+#welcome {text-align:center; margin:auto; padding:20px}
+#symbol {color:#61748a}
+h1 {font-weight:550; font-size:clamp(24px,3vw,30px); letter-spacing:-.9px; margin:8px 0}
+p {color:#acb7c5; margin:8px 0 14px; overflow-wrap:anywhere}
+#start {margin:18px auto 0}
+#messages {font-size:15px; line-height:1.65}
+article {white-space:pre-wrap; overflow-wrap:anywhere; margin:24px 0}
+.user {background:#212a36; border-radius:18px 18px 4px 18px; margin-left:auto; width:fit-content; max-width:87%; padding:10px 17px}
+pre {padding:15px; border:1px solid var(--line); border-radius:9px; overflow:auto; background:#0a0d12; font:13px/1.6 ui-monospace,Consolas,monospace; white-space:pre; tab-size:4}
+details {border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:14px; margin:12px 0; overflow-wrap:anywhere}
+summary {cursor:pointer; font-weight:600}
+details pre {max-height:37vh}
+details pre:first-of-type {border-left:3px solid #cc827e}
+details pre:last-of-type {border-left:3px solid #6bddb7}
+details .section {margin-top:12px}
+#footer {padding:12px 0}
+#composer {background:#22272f; border:1px solid #343c47; border-radius:20px; padding:12px; box-shadow:0 6px 28px #0002}
+#composer:focus-within {border-color:#51657b}
+textarea {resize:vertical; display:block; width:100%; font-size:15px; padding:3px 5px; max-height:30vh; min-height:46px}
+textarea:focus {outline:none}
+#model {margin-left:auto; max-width:60%; font-size:13px; text-overflow:ellipsis}
+option {background:var(--panel)}
+#composer #send {border-radius:50%; width:34px; height:34px; margin-left:0}
+#choose {flex-shrink:0; font-size:13px}
+small {display:block; text-align:center; color:var(--soft); margin:9px 0 0}
+#error,.failure {color:#ffaeaa; overflow-wrap:anywhere}
+#error:not(:empty) {padding:10px 6px; max-height:15vh; overflow:auto}
+dialog {width:min(94vw,560px); max-height:88dvh; background:var(--panel); color:var(--ink); border:1px solid #333c47; border-radius:19px; padding:24px; box-shadow:0 28px 100px #0006; overflow-wrap:anywhere}
+dialog::backdrop,#shade {background:#0009}
+dialog > .row:first-child {margin-bottom:20px}
+h2 {font-size:22px; font-weight:600; margin:0; letter-spacing:-.5px}
+label {display:block; margin-bottom:7px}
+input {width:100%; padding:9px 12px; background:var(--bg); border:1px solid #374251; border-radius:9px}
+input[type=checkbox] {width:auto; flex-shrink:0; accent-color:var(--blue)}
+#paths {overflow:auto; height:37dvh; margin:16px 0}
+#paths label {display:flex; align-items:center; gap:7px; padding:6px; cursor:pointer; margin:0}
+#paths label:hover {background:#232b36}
+#catalog .row,#installed .row {padding:12px 0; border-top:1px solid var(--line)}
+#catalog .row button,#installed .row button {flex-shrink:0}
+.row div {min-width:0}
+.row p {margin:2px 0; font-size:13px}
+[hidden] {display:none!important}
+@media(max-width:720px) {
+  aside {position:fixed; inset:0 auto 0 0; z-index:2}
+  #shade {display:block; position:fixed; inset:0; z-index:1}
+  .collapsed #shade {display:none}
+  header {padding:9px 6px; gap:0}
+  header button {padding:7px; gap:6px; font-size:13px}
+  .column {width:calc(100% - 20px)}
+  #composer {padding:9px}
+  dialog {padding:17px}
+  textarea,input {font-size:16px}
+  #choose {padding:7px 3px}
+  #model {padding:7px 0; max-width:49%}
+}
+@media(prefers-reduced-motion:reduce) {button {transition:none}}

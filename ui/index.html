@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dusk</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <button id="shade" aria-label="Close navigation" tabindex="-1"></button>
+  <aside>
+    <div class="brand">
+      <svg width="23" height="19" viewBox="-2 0 39 32" aria-hidden="true">
+        <path fill="currentColor" d="M5 0H21A16 16 0 0 1 21 32H0L3 25H20A9 9 0 1 0 20 7H2Z"/>
+        <path fill="#6bb9ff" d="M1 12H20A4 4 0 0 1 20 20H-2Z"/>
+      </svg>Dusk
+      <button id="closeNav" aria-label="Collapse navigation" data-icon="panel"></button>
+    </div>
+    <button id="newThread" data-icon="new" data-lock>New chat</button>
+    <button id="modelsNav" data-icon="models">Models</button>
+    <div class="section">This session</div>
+    <nav id="history" aria-label="Conversation history"></nav>
+    <button id="settingsNav" data-icon="settings">Settings</button>
+  </aside>
+  <main>
+    <header>
+      <button id="openNav" aria-label="Open navigation" data-icon="panel"></button>
+      <button id="chat" data-icon="chat" data-lock>Chat</button>
+      <button id="code" data-icon="code" data-lock>Code</button>
+      <button id="status" title="Server settings">Starting…</button>
+    </header>
+    <div id="log" role="log" aria-label="Messages">
+      <div id="welcome">
+        <span id="symbol" aria-hidden="true"></span>
+        <h1 id="title"></h1>
+        <p id="detail"></p>
+        <button id="start" class="secondary"></button>
+      </div>
+      <div id="messages" class="column"></div>
+    </div>
+    <div class="column" id="footer">
+      <div id="error" role="alert"></div>
+      <form id="composer">
+        <textarea id="prompt" rows="2" required aria-label="Message"></textarea>
+        <div class="row">
+          <button type="button" id="choose" data-icon="folder" data-lock>Choose files</button>
+          <select id="model" aria-label="Model" data-lock></select>
+          <button id="send" class="primary" data-icon="send" aria-label="Send" title="Send (Enter)"></button>
+        </div>
+      </form>
+      <small id="hint"></small>
+    </div>
+  </main>
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <div class="row"><h2 id="settingsTitle">Settings</h2><button data-close data-icon="x" aria-label="Close"></button></div>
+    <form id="connection">
+      <label for="address">Ollama server</label>
+      <div class="row"><input type="url" required id="address" placeholder="http://127.0.0.1:11434" spellcheck="false">
+      <button class="primary" data-lock>Connect</button></div>
+      <p>Use a server you trust. It receives your messages and any files you select. Changing servers starts a fresh session.</p>
+    </form>
+    <div class="section">Project</div>
+    <div id="project"></div>
+    <p id="connectionNote" role="status"></p>
+  </dialog>
+  <dialog id="models" aria-labelledby="modelsTitle">
+    <div class="row"><h2 id="modelsTitle">Models</h2><button data-close data-icon="x" aria-label="Close"></button></div>
+    <form id="import">
+      <label for="source">Model name or link</label>
+      <div class="row"><input id="source" required placeholder="https://ollama.com/library/qwen3" spellcheck="false">
+      <button class="primary" data-lock>Pull model</button></div>
+      <p>Downloads to your Ollama server. Models can take several gigabytes.</p>
+    </form>
+    <p id="pullNote" role="status"></p>
+    <div class="section">Installed</div>
+    <div id="installed"></div>
+    <div class="section">Catalog</div>
+    <div id="catalog"></div>
+  </dialog>
+  <dialog id="picker" aria-labelledby="pickerTitle">
+    <div class="row"><h2 id="pickerTitle">Choose files</h2><button data-close data-icon="x" aria-label="Cancel"></button></div>
+    <p>Choose up to 8 files (64 KiB total). Selected files are sent with each Code message. Check them for secrets first.</p>
+    <input type="search" id="search" aria-label="Filter files" placeholder="Filter files">
+    <div id="paths"></div>
+    <div class="row"><span id="count"></span><button class="primary" id="done">Done</button></div>
+  </dialog>
+</body>
+</html>
