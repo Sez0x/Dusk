@@ -1,44 +1,70 @@
-# Dusk Community
+[![Dusk Community by Draftworks. Code with your own AI.](docs/dusk.png)](https://draftworks.online/dusk/)
 
-Dusk is a free, open-source coding assistant for models you run with [Ollama](https://ollama.com/). Start it in a terminal, open the local browser interface and chat with a model on your computer or a server you control. In Code mode, choose the files the model can see, compare its proposed changes and apply them one file at a time.
+<p align="center">
+  <strong><a href="https://github.com/Sez0x/Dusk/archive/refs/heads/main.zip">Download ZIP</a></strong> &nbsp; · &nbsp;
+  <a href="https://draftworks.online/dusk/docs/">Documentation</a> &nbsp; · &nbsp;
+  <a href="docs/workflow.md">Try a coding task</a> &nbsp; · &nbsp;
+  <a href="docs/development.md">Contribute</a>
+</p>
 
-[Download source ZIP](https://github.com/Sez0x/Dusk/archive/refs/heads/main.zip) · [Dusk on Draftworks](https://draftworks.online/dusk/) · [GitHub repository](https://github.com/Sez0x/Dusk)
+**Dusk Community** is an open-source coding assistant for [Ollama](https://ollama.com/). Run a model on your computer or a server you control. Ask questions in Chat, then switch to Code to share specific files and review the proposed changes against the originals.
 
 ## Quick start
 
-Install [Node.js 22 or later](https://nodejs.org/en/download) on your computer. For a one-machine setup, also install and start [Ollama](https://ollama.com/download). If you already run Ollama elsewhere, follow [Connect your server](docs/servers.md).
-
-Extract the ZIP. In a terminal in the directory containing the extracted folder, run these commands.
+Install [Node.js 22 or newer](https://nodejs.org/en/download) and start [Ollama](https://ollama.com/download). Dusk runs directly from source, with no npm dependencies or build step.
 
 ```sh
-cd Dusk-main
+git clone https://github.com/Sez0x/Dusk.git
+cd Dusk
 node dusk.mjs
 ```
 
-1. Open the local address printed in the terminal. Keep the process running.
-2. Open **Models**. Choose **Use** beside an installed chat model, or enter `qwen2.5-coder:1.5b` and choose **Pull model**. After the download, choose **Use**.
-3. In **Chat**, ask the model to explain a short expression, such as `Math.floor(65 / 60)`.
-4. For file editing, stop Dusk with **Ctrl+C** and restart it with a project folder. For example, if your project is next to the extracted Dusk folder, run `node dusk.mjs "../my-project"`. Open **Code** and choose files.
+Using the ZIP? Extract it, open a terminal in the folder containing `dusk.mjs` and run `node dusk.mjs`.
 
-## What this release supports
+1. Open the address printed in your terminal, usually **http://127.0.0.1:4317**.
+2. In **Models**, choose **Use** beside an installed model. To download one, enter `qwen2.5-coder:1.5b`, click **Pull model**, then **Use**.
+3. In **Chat**, ask a question. Try `Why does 65 % 60 return 5?`
 
-- Browse a built-in catalog and the models installed on your connected Ollama server.
-- Pull by model name, Ollama library link or compatible Hugging Face GGUF repository link. The server downloads and stores the weights.
-- Send text questions and include up to eight existing project text files within a combined 64 KiB limit.
-- Review proposed replacements and decide which ones to apply. Run builds, tests and Git commands yourself.
+If your model runs on another machine, [connect to your server](docs/servers.md) in **Settings**.
 
-Dusk Community 0.1.0 uses the Ollama API. Other inference APIs and arbitrary model file downloads are outside this release. The public Draftworks site hosts the guides. Your local Dusk process handles your projects.
+![Dusk model catalog and settings showing a local Ollama server and update status](docs/models.png)
 
-## Guides
+## Review your first edit
 
-- [Install and update Dusk](docs/installation.md) covers source downloads, the optional command-line installation and project selection.
-- [Connect your server](docs/servers.md) covers Windows, macOS, Linux and a separate machine over SSH.
-- [Browse and import models](docs/models.md) explains names, supported links and model selection.
-- [A first coding task](docs/workflow.md) walks through a reproducible bug, review and test.
-- [Data and privacy](docs/privacy.md) explains what leaves your machine and what persists.
-- [Troubleshooting](docs/troubleshooting.md) separates startup, connection, model and editing failures.
-- [Development](docs/development.md) covers local tests and contributing.
+Stop Dusk with **Ctrl+C**. Restart it with the path to a project you want to work on.
 
-## License
+```sh
+node dusk.mjs "../my-project"
+```
 
-Dusk Community is distributed under the MIT license. Ollama and the models you download have their own terms. Check each model's license before redistributing it or using it in a product.
+Choose **Code → Choose files**, select the relevant files and describe one change. In the [countdown tutorial](docs/workflow.md), the timer shows `1:5` instead of `1:05`. Dusk proposes a fix you can check against five test cases.
+
+![Example session showing the original clock function, a proposed fix using padStart and the Apply change button](docs/review.png)
+
+Read the full **After** text before choosing **Apply change**. You approve each file separately. Dusk rejects a proposal if the file changed after review. You run your own tests and Git commands.
+
+> **What your model sees**
+>
+> Each Code message sends the selected files to your configured Ollama server. Choose up to eight text files totaling 64 KiB and check for secrets first. [See how Dusk handles your data](docs/privacy.md).
+
+## Automatic updates
+
+Starting with **0.2.0**, Dusk checks this repository at launch and every four hours while running. A higher stable version on `main` downloads automatically. If a session is already open, restart Dusk to use the new version without interrupting your work.
+
+**Settings → Automatic updates** shows the running version and a **Check now** button. Run `node dusk.mjs --no-update` to use only your local source. [Installation, updates and recovery](docs/installation.md)
+
+## Documentation
+
+| I want to… | Guide |
+| --- | --- |
+| Install Dusk or use the global command | [Installation](docs/installation.md) |
+| Use Ollama on a different machine | [Server setup](docs/servers.md) |
+| Pull a model by name or import a compatible GGUF link | [Model browser](docs/models.md) |
+| Fix a connection, startup or editing issue | [Troubleshooting](docs/troubleshooting.md) |
+| Understand the API, run tests or propose a change | [Development](docs/development.md) |
+
+## Contributing
+
+Run `node --test` from the repository root. The tests use temporary projects and simulated responses, so you can run them without downloading a model. For a pull request, include a small reproduction and the checks you ran.
+
+Dusk Community is [MIT licensed](LICENSE). Ollama and individual models have their own licenses.

@@ -2,18 +2,21 @@
 import {createServer} from 'node:http'
 import {readFileSync, realpathSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
+export {updater} from './updates.mjs'
+import {launch,disabled} from './updates.mjs'
 import {projectFolder} from './project.mjs'
 import {catalog,origin,modelName,installed,request,chat} from './ollama.mjs'
 
 const assets = new Map([['/',['index.html','text/html']],['/app.js',['app.js','text/javascript']],['/style.css',['style.css','text/css']]])
 
-export function createDusk(directory) {
+export function createDusk(directory,updates={state:disabled,check:disabled}) {
   let project = projectFolder(directory)
   let server = 'http://127.0.0.1:11434'
   let models = []
   async function api(action,body) {
     const target = server
     const workspace = project
+    if (action === 'updates') return body.check===true ? updates.check() : updates.state()
     if (action === 'state') return {project:project.name,server,models,catalog}
     if (action === 'files') return {files:project.list()}
     if (action === 'connect') {
@@ -70,18 +73,34 @@ export function createDusk(directory) {
   })
 }
 
+export function runDusk(directory,updates) {
+  const server=createDusk(directory,updates)
+  server.on('error',e=>{
+    console.error(e.code==='EADDRINUSE' ? 'Port 4317 is in use. Stop the other instance first.' : e.message)
+    process.exitCode=1
+  }).listen(4317,'127.0.0.1',()=>{
+    console.log('Dusk Community '+updates.state().version+' · Open http://127.0.0.1:4317 · Ctrl+C to stop')
+    if (updates.state().status==='disabled') return
+    const timer=setInterval(()=>updates.check(),4*60*60*1000)
+    timer.unref()
+    server.once('close',()=>clearInterval(timer))
+  })
+  return server
+}
+
 if (process.argv[1] && realpathSync(process.argv[1])===fileURLToPath(import.meta.url)) {
-  if (['-h','--help'].includes(process.argv[2])) {
-    console.log('Usage: dusk [project-directory]\nWithout a directory, project files are disabled.')
+  const args=process.argv.slice(2)
+  if (args.includes('-h') || args.includes('--help')) {
+    console.log('Usage: dusk [--no-update] [project-directory]\nWithout a directory, project files are disabled.\n--no-update runs this copy without checking GitHub or loading cached updates.')
   } else {
     try {
-      createDusk(process.argv[2]).on('error',e=>{
-        console.error(e.code==='EADDRINUSE' ? 'Port 4317 is in use. Stop the other instance first.' : e.message)
-        process.exitCode = 1
-      }).listen(4317,'127.0.0.1',()=>console.log('Dusk Community · Open http://127.0.0.1:4317 · Ctrl+C to stop'))
+      const skip=args.includes('--no-update') || process.env.DUSK_NO_UPDATE==='1'
+      const paths=args.filter(arg=>arg!=='--no-update')
+      if (paths.length>1) throw Error('Pass only one project directory.')
+      await launch(paths[0],runDusk,{skip})
     } catch (e) {
       console.error(e.message)
-      process.exitCode = 1
+      process.exitCode=1
     }
   }
 }
