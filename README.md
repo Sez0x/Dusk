@@ -2,6 +2,7 @@
 
 <p align="center">
   <strong><a href="https://github.com/Sez0x/Dusk/releases/latest/download/Dusk-Setup.exe">Download for Windows</a></strong> &nbsp; · &nbsp;
+  <strong><a href="https://github.com/Sez0x/Dusk/releases/latest/download/Dusk-Android.apk">Android APK</a></strong> &nbsp; · &nbsp;
   <a href="https://draftworks.online/dusk/docs/">Documentation</a> &nbsp; · &nbsp;
   <a href="docs/workflow.md">Try a coding task</a> &nbsp; · &nbsp;
   <a href="docs/development.md">Contribute</a>
@@ -20,6 +21,24 @@
 All three include Node.js. Start [Ollama](https://ollama.com/download) locally or connect to a server in **Settings**. Open **Models** to choose a model. To edit code, select **Open folder** before starting a conversation.
 
 [Release notes and checksums](https://github.com/Sez0x/Dusk/releases/latest) · [Source ZIP](https://github.com/Sez0x/Dusk/archive/refs/heads/main.zip) · [Installation guide](docs/installation.md)
+
+## Android
+
+**[Download Dusk for Android](https://github.com/Sez0x/Dusk/releases/latest/download/Dusk-Android.apk)** · [Phone setup](docs/android.md) · [Private server setup](docs/servers.md#connect-android-over-private-https) · [Build the APK](android/README.md)
+
+Use **Chat** to ask questions or **Code** to review a pasted snippet on Android 8.0 or later. Your phone and computer can use the same models without downloading the weights twice.
+
+<p align="center">
+  <img width="235" src="docs/android-connect.png" alt="Dusk for Android asking for a private HTTPS address">
+  &nbsp;
+  <img width="235" src="docs/android-code.png" alt="Android Code answering a sample countdown question with Copy reply">
+</p>
+
+1. Run Ollama on your PC or a separate host. Install a text model. For private HTTPS access, use your own endpoint or the [optional Dusk bridge](https://github.com/Sez0x/Dusk/releases/latest/download/Dusk-Bridge.mjs) with [Tailscale Serve](docs/servers.md#connect-android-over-private-https).
+2. [Verify the download](docs/installation.md#verify-a-download), install the APK, enter your private HTTPS address and tap **Connect**. Select a model and send your first message.
+3. To continue on desktop, copy an answer or conversation and transfer the text yourself. Each device keeps its own chat. Project selection and file approvals stay on the computer.
+
+If Ollama runs on your PC, keep the PC awake. With a separate model server, the phone works while the PC sleeps. [Troubleshoot the connection](docs/troubleshooting.md#android-connection-checklist).
 
 ## Run from source on Windows, macOS or Linux
 
@@ -59,7 +78,11 @@ Read the full **After** text before choosing **Apply change**. You approve each 
 >
 > Each Code message sends the selected files to your configured Ollama server. Choose up to eight text files totaling 64 KiB and check for secrets first. [See how Dusk handles your data](docs/privacy.md).
 
-## Automatic updates
+## Updates
+
+**Android** updates are manual. [Install the new APK](docs/android.md#updates-and-removal) over the existing Community app.
+
+### Desktop automatic updates
 
 Starting with **0.2.0**, Dusk checks this repository at launch and every four hours while running. A higher stable version on `main` downloads automatically. If a session is already open, restart Dusk to use the new version without interrupting your work.
 
@@ -70,6 +93,9 @@ Starting with **0.2.0**, Dusk checks this repository at launch and every four ho
 | I want to… | Guide |
 | --- | --- |
 | Install Dusk or use the global command | [Installation](docs/installation.md) |
+| Set up Android and move work to desktop | [Android](docs/android.md) |
+| Review a change and test it locally | [First coding task](docs/workflow.md) |
+| See what stays on each device | [Data and privacy](docs/privacy.md) |
 | Use Ollama on a different machine | [Server setup](docs/servers.md) |
 | Pull a model by name or import a compatible GGUF link | [Model browser](docs/models.md) |
 | Fix a connection, startup or editing issue | [Troubleshooting](docs/troubleshooting.md) |
