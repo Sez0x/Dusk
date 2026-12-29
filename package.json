@@ -1,0 +1,18 @@
+{
+  "name": "dusk-community",
+  "version": "0.1.0",
+  "description": "Local coding assistant for Ollama",
+  "license": "MIT",
+  "bin": {
+    "dusk": "./dusk.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node dusk.mjs",
+    "test": "node --test"
+  },
+  "repository": "github:Sez0x/Dusk",
+  "homepage": "https://draftworks.online/dusk/"
+}
