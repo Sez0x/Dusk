@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="$(var.ProductCode)" Name="Dusk Community" Language="1033"
+           Version="$(var.Version)" Manufacturer="Draftworks"
+           UpgradeCode="01A2C2E6-CFC7-73EE-99E5-76DA965E6F1A">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser"
+             InstallPrivileges="limited" Description="Dusk Community for Windows x64"/>
+    <MajorUpgrade Schedule="afterInstallInitialize"
+                  DowngradeErrorMessage="A newer version of Dusk Community is already installed."/>
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high"/>
+    <Icon Id="Dusk.ico" SourceFile="$(var.Payload)\Dusk.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="Dusk.ico"/>
+    <Property Id="ARPURLINFOABOUT" Value="https://draftworks.online/dusk/"/>
+    <Property Id="ARPHELPLINK" Value="https://draftworks.online/dusk/docs/"/>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramMenuFolder"/>
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="UserPrograms" Name="Programs">
+          <Directory Id="INSTALLFOLDER" Name="Dusk Community">
+            <Component Id="DuskMenu" Guid="B2B7FEB0-AE56-43CB-AB85-A16F6D1A733B" Win64="yes">
+              <File Id="DuskLauncher" Source="$(var.Payload)\Dusk Community.exe"/>
+              <Shortcut Id="DuskShortcut" Directory="ProgramMenuFolder" Name="Dusk Community"
+                        Target="[#DuskLauncher]" WorkingDirectory="INSTALLFOLDER"
+                        Description="Dusk Community by Draftworks" Icon="Dusk.ico"/>
+              <RegistryValue Root="HKCU" Key="Software\Draftworks\Dusk Community"
+                             Name="InstallDirectory" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes"/>
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Dusk" Title="Dusk Community" Level="1">
+      <ComponentRef Id="DuskMenu"/>
+      <ComponentGroupRef Id="Payload"/>
+    </Feature>
+    <UIRef Id="WixUI_Minimal"/>
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.License)"/>
+  </Product>
+</Wix>
