@@ -1,15 +1,17 @@
 # Troubleshooting
 
-Start with a short Chat prompt and no files. Once that works, try Code with a single small file. This separates connection and model issues from file access and editing problems.
+Start with a short **Chat** prompt. Once it works, try **Code** with one small file on desktop or a pasted snippet on Android. This separates connection and model issues from editing problems.
+
+[Android connection](#android-connection-checklist) · [Windows startup](#windows-setup-and-startup) · [Desktop updates](#desktop-update-problems) · [Missing models](#server-responds-but-no-model-appears) · [File errors](#project-editing)
 
 ## Android connection checklist
 
 Check one step at a time. You can stop at the first failure.
 
-1. **Host** · Run `ollama list` and try `ollama run qwen2.5-coder:1.5b "Reply with OK"` using an installed model name. If the host cannot produce an answer, check the model and available memory there first.
+1. **Host** · Run `ollama list`. Substitute a name already installed on that host in `ollama run qwen2.5-coder:1.5b "Reply with OK"`. An uninstalled name can start a download. If the host cannot produce an answer, check the model and available memory there first.
 2. **Bridge** · If you followed [Server setup](servers.md#connect-android-over-private-https), visit `http://127.0.0.1:11436/api/tags` on the model host. If 11434 works and 11436 fails, check the terminal running `node Dusk-Bridge.mjs`. Restart the bridge if needed.
 3. **Private route** · On the host check `tailscale serve status`. On the phone connect Tailscale, then open the displayed HTTPS address with `/api/tags` appended. Check both the full hostname and port. A sleeping host, blocked port, different tailnet or disconnected VPN can interrupt access even on home Wi-Fi.
-4. **App** · In **Server settings**, use only the HTTPS address and port. Tap **Connect**. If you get an empty list, install a local text model on the host, tap the model picker and choose **Refresh models**.
+4. **App** · On **Connect to Ollama** or under **••• → Server settings**, use only the HTTPS address and port. Tap **Connect**. If the list is empty, install a local text model on the host, then tap **Refresh models** under **No local models**.
 5. **Generation** · Send a short question in a new Chat. A working list tests discovery. A reply also tests the chat route, model load and time limit.
 
 ### What the phone message means
@@ -22,6 +24,7 @@ Check one step at a time. You can stop at the first failure.
 | HTTP 400 or 404 | Refresh a stale model list. Check that the service accepts both `/api/tags` and `/api/chat` at its root. |
 | HTTP 401 or 403 | Check access rules with the operator. Community cannot send custom login headers. Keep the service private. |
 | HTTP 502 | Check the bridge and Ollama terminals. Run the selected model directly on the host, then try a small text request. |
+| Conversation is full | Copy the important parts, choose **New chat** in that mode and send a short summary. Each phone thread holds up to 60 replies and 65,536 characters across both sides of the conversation. |
 | Reply takes too long | Android waits up to three minutes for chat. Warm the model on the host, shorten the prompt or use a smaller model. Check for work already running before resending. |
 | Copy did not appear on Windows | Copy places text on the Android clipboard. Move a reviewed excerpt using a private transfer method. [See a full example](android.md#4-move-a-coding-question-to-the-desktop). |
 
@@ -39,6 +42,17 @@ A self-built app can have a different signing identity. Android may reject that 
 - **Wrong model after a restart** · Check the server in Settings again. The desktop process begins with local Ollama. An SSH tunnel and a custom server selection need to be restored independently.
 - **An update is ready** · Copy the replies you need and finish reviewing changes. Use **Restart to update** in the Windows app, or stop and relaunch the source command. Check the version again in Settings.
 
+## Desktop update problems
+
+Look in **Settings → Automatic updates** for the running version. Desktop updates change the interface and core. [Android uses a separate APK](android.md#updates-and-removal).
+
+- **Up to date, but GitHub has new commits** · Dusk looks for a higher stable version in `package.json` on `main`. Editing a guide or uploading a new installer alone does not trigger a core update.
+- **Couldn’t reach the update server** · Check that this computer can reach `api.github.com`, then choose **Check now**. A working connection to Ollama only confirms access to the model host.
+- **The update failed** · Keep the working version. Check free space and whether the update folder is writable. For a portable copy, check `Data/updates` beside the executable. If GitHub is limiting requests, wait before trying again.
+- **Automatic updates are turned off** · In a source session, check for `--no-update`. Both source and Windows check the `DUSK_NO_UPDATE` environment variable. Restart without the flag or the value `1` if you want checks and cached updates enabled.
+
+To isolate a suspected cached update in a source checkout, stop Dusk, run `node dusk.mjs --no-update` from the source directory and compare the version in Settings. This leaves the cache in place. [See installation and recovery](installation.md#automatic-updates).
+
 ## Dusk will not start
 
 ### Node or dusk is missing
@@ -51,7 +65,7 @@ Check your current directory with `Get-Location` on PowerShell or `pwd` on macOS
 
 ### Local page unavailable
 
-Check the terminal for the address and startup errors. Use the address printed by the current process. If a port is busy, look for another copy of Dusk you started and stop that copy with **Ctrl+C**. After restarting, reload the browser page before using the new session.
+Use the exact printed address, `http://127.0.0.1:4317`. Substituting `localhost` can result in HTTP 403 because the local service checks the host name. If port 4317 is busy, save your work and close the Windows app or stop the earlier terminal session with **Ctrl+C**. Start one copy and reload the page.
 
 ## Connection errors
 
@@ -65,7 +79,15 @@ The address may point to Dusk itself, a web login or a different inference API. 
 
 ### Server responds but no model appears
 
-Run `ollama list` on the intended server. If the list is empty, [pull a model](models.md). If the list differs, compare the server and port with your tunnel settings. Dusk omits entries marked as remote and names ending in `:cloud` or `-cloud`.
+Run `ollama list` on the intended server. If the list is empty, [pull a model](models.md). If the list differs, compare the server and port with your tunnel settings. Dusk omits entries marked as remote and names ending in `:cloud` or `-cloud`. On desktop, open **Settings** and choose **Connect** again to fetch a fresh list. On Android, use **Refresh models**.
+
+### Chat works but model downloads or edits fail
+
+If desktop points to the Android bridge, it can list models and answer questions. The bridge has no model download endpoint and strips the response format needed for file edits. Use [local Ollama or the SSH tunnel](servers.md#connect-another-machine-over-ssh) for the desktop and keep the private HTTPS bridge for the phone.
+
+### Server changed. Reload Dusk.
+
+Browser tabs share the desktop process and its server selection. Save any text you need, reload the affected tab, then confirm the server and project in **Settings** before sending anything. Changing the server invalidates earlier edit proposals.
 
 ## Downloads and generation
 
@@ -75,13 +97,19 @@ Retry with the exact name `qwen2.5-coder:1.5b` to separate a link-format problem
 
 ### Slow reply, timeout or memory error
 
-Check the host's activity before submitting the same request again. Dusk waits for a complete response. The model-list request has a 15-second timeout, chat allows 10 minutes and a pull allows one hour. A client timeout can leave work in progress on the server. Try a smaller model and a fresh conversation with a shorter prompt. Confirm the host can run the model directly.
+Check the host's activity before submitting the same request again. Dusk waits for a complete response. On desktop, the model-list request has a 15-second timeout, chat allows 10 minutes and a pull allows one hour. On Android, chat allows three minutes. A client timeout can leave work in progress on the server. Try a smaller model and a fresh conversation with a shorter prompt. Confirm the host can run the model directly.
+
+### Conversation exceeds 2 MiB
+
+The desktop service limits a single request to 2 MiB including the earlier messages and JSON formatting. Save the key points and choose **New chat**. Send a short summary, select only the files needed and ask one question. The file selection has its own smaller limit.
 
 ## Project editing
 
 ### File missing or excluded
 
-Check that you launched Dusk with a project directory. Use an existing, regular UTF-8 text file with a supported extension, such as `.js`, `.py`, `.md` or `.cjs`. Files containing null bytes are rejected. Hidden paths, links and some generated directories are skipped. The picker scans up to 16 directory levels below the root and lists up to 3,000 files. For a large repository, launch Dusk against a smaller subdirectory.
+Check **Settings → Project**. If it says **No project selected**, use **Open folder** on Windows or [pass the folder path](installation.md#open-a-project-by-path) when launching from source. Android Code works only with pasted text.
+
+Choose a regular UTF-8 text file with a supported extension, such as `.js`, `.py`, `.md` or `.cjs`. The picker skips individual files larger than 64 KiB, dot-prefixed names, links and some generated directories. Files containing null bytes or invalid UTF-8 can appear in the picker but fail when sent. The picker scans up to 16 directory levels below the root and lists up to 3,000 files. For a large repository, open a smaller subdirectory.
 
 ### Selection exceeds 64 KiB
 

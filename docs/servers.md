@@ -1,9 +1,9 @@
 # Connect your server
 
-Dusk has two addresses. Open the **Dusk address** in your browser to use the app. Enter the **Ollama address** in Dusk's settings to choose where inference runs.
+Dusk's desktop interface and the Ollama model server have different addresses. The Windows app opens its own window. If you run Dusk from source, open the **Dusk address** in your browser. Enter the **Ollama address** in desktop **Settings** to choose where replies are generated.
 
-- `http://127.0.0.1:4317` is the usual Dusk address. Check the startup message in your terminal.
-- `http://127.0.0.1:11434` is the default Ollama address. This points to the computer running Dusk.
+- `http://127.0.0.1:4317` is the usual Dusk address. For a source installation, check the startup message in your terminal.
+- `http://127.0.0.1:11434` is the default Ollama address. The address `127.0.0.1` always points back to the device using it. Android needs a private HTTPS address that reaches the model host.
 
 For your first session, use one machine if it has enough memory for your model. For a laptop and a more powerful server, run Dusk on the laptop and Ollama on the server. Your project stays on the laptop and the model receives the file contents you submit.
 
@@ -13,6 +13,7 @@ For your first session, use one machine if it has enough memory for your model. 
 | --- | --- |
 | Windows running Dusk and Ollama together | Keep `http://127.0.0.1:11434` in **Settings**. |
 | Desktop using the SSH tunnel below | Enter `http://127.0.0.1:11435` while the tunnel is open. |
+| Model host running the Android bridge | Check `http://127.0.0.1:11436/api/tags` locally on the host. |
 | Android using the bridge below | Enter your private HTTPS address including the chosen port. |
 | Browser running the source interface | Open `http://127.0.0.1:4317` on the same computer as Dusk. |
 
@@ -50,11 +51,11 @@ macOS or Linux
 curl -fsS http://127.0.0.1:11434/api/tags
 ```
 
-A JSON object with a `models` collection means [Ollama's list endpoint](https://docs.ollama.com/api/tags) is responding. An empty collection is fine. Add the first model from Dusk after connecting. If the probe fails here, fix the service on the model host before checking the network.
+A JSON object with a `models` collection means [Ollama's list endpoint](https://docs.ollama.com/api/tags) is responding. PowerShell displays the collection as a table. An empty collection means you need a model before you can chat. Use [Models in desktop Dusk](models.md) after connecting or install one on the host in [step B](#b-start-the-bridge-on-the-model-host). If the check fails here, fix the service on the model host before checking the network.
 
 ## Connect on the same computer
 
-Start Dusk and open its browser interface. Dusk tries the default address automatically. To set it manually, go to **Settings**, enter `http://127.0.0.1:11434` in **Ollama server** and choose **Connect**. Open **Models** and compare the installed names with the host's list.
+Start Dusk. The desktop app tries the default address automatically. To set it manually, go to **Settings**, enter `http://127.0.0.1:11434` in **Ollama server** and choose **Connect**. Open **Models** and compare the installed names with the host's list.
 
 ## Connect another machine over SSH
 
@@ -89,22 +90,31 @@ The desktop reaches Ollama separately. It can be closed while the phone is in us
 ### A. Prepare access
 
 - On the Ollama host, install [Node.js 22 or later](https://nodejs.org/en/download). The Windows Dusk package bundles a runtime for its own use. This command-line guide uses a `node` command on your path.
-- Install [Tailscale](https://tailscale.com/download) on the host and Android. Sign in on both devices to the same private network, called a tailnet. On Android, approve the VPN connection. Check that the host shows as connected.
-- Check the [Serve requirements](https://tailscale.com/docs/features/tailscale-serve) with your network administrator, including HTTPS certificates and access rules. Limit the chosen host and TCP port to the devices or people you trust **before** starting the route. Anyone allowed through can see model names and submit work. The bridge has no separate login.
+- Install Tailscale on the [host](https://tailscale.com/download) and [Android](https://tailscale.com/docs/install/android). Sign in on both devices to the same private network, called a tailnet. On Android, approve the VPN connection. Check that the host shows as connected. The host needs the [Tailscale command-line tool](https://tailscale.com/docs/reference/tailscale-cli).
+- Check [Serve access rules](https://tailscale.com/docs/features/tailscale-serve) before starting the route. Limit access to the chosen host and TCP port to the devices or people you trust. Anyone allowed through can see model names and submit work. The bridge has no separate login.
+- Ask the tailnet administrator to check **MagicDNS** and **HTTPS Certificates** in the [Tailscale DNS settings](https://tailscale.com/docs/how-to/set-up-https-certificates). Serve needs HTTPS enabled. The full host name on the certificate appears in a public log, so avoid sensitive machine names.
 - Keep Ollama on [its default loopback address](https://docs.ollama.com/faq). Leave router port forwarding, public tunnels and Tailscale Funnel off for this service. Do not publish ports 4317, 11434 or 11436.
 
 ### B. Start the bridge on the model host
 
-Confirm `ollama list` shows at least one installed text model. If needed, run `ollama pull qwen2.5-coder:1.5b`. [Download the bridge](https://github.com/Sez0x/Dusk/releases/latest/download/Dusk-Bridge.mjs) and [verify it](installation.md#verify-a-download), or use `android/Dusk-Bridge.mjs` in the [source ZIP](https://github.com/Sez0x/Dusk/archive/refs/heads/main.zip). This script runs without npm packages.
+Confirm `ollama list` shows at least one local text model. If needed, run `ollama pull qwen2.5-coder:1.5b`. Try a short prompt on the host before connecting the phone. Replace the example model name with the one you installed.
 
-In the folder containing `Dusk-Bridge.mjs`, run the following commands.
+```sh
+ollama run qwen2.5-coder:1.5b "Reply with OK"
+```
+
+Once you get a reply, [download the bridge](https://github.com/Sez0x/Dusk/releases/latest/download/Dusk-Bridge.mjs) and [verify it](installation.md#verify-a-download) with `Android-SHA256SUMS.txt` from the same release. You can also use `android/Dusk-Bridge.mjs` from the extracted [source ZIP](https://github.com/Sez0x/Dusk/archive/refs/heads/main.zip). This script runs without npm packages.
+
+Open PowerShell or Terminal in the folder containing `Dusk-Bridge.mjs`. If you saved it in your home folder's Downloads directory, run `cd ~/Downloads`. Check that the Node.js version is at least 22, then run the script.
 
 ```sh
 node --version
 node Dusk-Bridge.mjs
 ```
 
-Keep this terminal open. On that computer, visit `http://127.0.0.1:11436/api/tags`. Look for the same local model names. If it fails, confirm the earlier port 11434 check works and check that the bridge terminal reports port 11436.
+Keep this terminal open. On the host, type `http://127.0.0.1:11436/api/tags` into a browser's address bar. On a server without a browser, repeat the [terminal check](#check-the-model-host) with port 11436. Look for your local model name. The bridge omits entries marked as remote and names ending in `:cloud` or `-cloud`. It returns only names.
+
+If the check fails, confirm the earlier port 11434 check works. The bridge always contacts Ollama at `127.0.0.1:11434` on the same machine. If the terminal reports **Port 11436 is busy**, check for a bridge you already started. Identify the service using that port before forwarding any traffic to it.
 
 ### C. Start the private route
 
@@ -121,13 +131,15 @@ Use an unused HTTPS port. This example assumes 8443 is free and allowed in your 
 tailscale serve --https=8443 http://127.0.0.1:11436
 ```
 
-Follow any HTTPS enablement instructions from Tailscale. Leave the command running. Copy the **HTTPS address it prints**, including the port. Use the full device name in the certificate. A numeric address or a different name can fail verification.
+Follow any HTTPS enablement instructions from Tailscale. Leave the command running. Copy the **HTTPS address it prints**, including the port. Use the full device name in the certificate. A numeric address or a different name can fail verification. The local `http://127.0.0.1:11436` shown as the proxy target stays on the host.
 
 ### D. Test from the phone
 
 1. With Tailscale connected on the phone, open that HTTPS address followed by `/api/tags` in its browser. Compare the names with step B. A response with `"models":[]` means the route worked but no eligible model was found.
-2. In [Dusk for Android](android.md), enter the HTTPS address without `/api/tags`. Tap **Connect**, select a model and send a short Chat message.
-3. In Windows Dusk, connect locally or via SSH as shown above. Select the same model and start a separate chat. Pull a new model once on the host, then refresh the phone's model list to see it there too.
+2. [Install Dusk for Android](android.md#2-install-the-app), then enter the HTTPS address without `/api/tags`. Tap **Connect**, select a model and send a short Chat message. A working list only checks discovery. A reply confirms the chat route too.
+3. If a step fails, use the [Android connection checklist](troubleshooting.md#android-connection-checklist). The bridge returns HTTP 400 for a model that is no longer available. Refresh the model list. For HTTP 502, repeat the local checks in step B.
+
+To use the same host on Windows, connect locally or via SSH as shown above. Select the same model and start a separate chat. After installing a new text model on the host, tap the model name on the phone and choose **Refresh models**.
 
 ## Stop and reconnect
 
@@ -137,8 +149,13 @@ After a reboot, start Ollama, the bridge and Serve again. Confirm both devices a
 
 ## Use an existing private endpoint
 
-Android needs an HTTPS certificate trusted by the phone and two native Ollama endpoints, [GET /api/tags](https://docs.ollama.com/api/tags) and [POST /api/chat](https://docs.ollama.com/api/chat) with `stream: false`. Dusk expects JSON without redirects. An OpenAI-compatible `/v1` address alone will not work. The phone has no field for an API token. Use private network access controls.
+**Android requires HTTPS** with a certificate trusted by the phone. Ask the operator for the direct address, such as `https://models.example.org:8443`. Keep the scheme, host and optional port. Leave out paths, credentials, query strings and fragments. The app has no field for an API token and blocks redirects. Use private network access controls.
 
-If an administrator already runs a compatible service, ask for its trusted HTTP or HTTPS origin. An origin contains the scheme, host and optional port, such as `https://models.example.org`. Leave out paths, query strings and credentials. A gateway that requires a custom path, sign-in page or extra authentication headers may need a different configuration.
+The phone needs two native Ollama routes at the root of that address. An OpenAI-compatible `/v1` address alone will not work. Both routes must return HTTP 200 with one JSON response of at most 2 MiB.
+
+- [GET /api/tags](https://docs.ollama.com/api/tags) returns a `models` list with a `name` for each installed model.
+- [POST /api/chat](https://docs.ollama.com/api/chat) accepts the model name, text messages and `stream: false`. Dusk reads the reply from `message.content`.
+
+**Only the desktop app accepts HTTP.** Keep HTTP on the same computer or use the [SSH tunnel](#connect-another-machine-over-ssh) above. A desktop connection needs the full Ollama API for model downloads and structured edits.
 
 Keep model APIs off the public internet. Prefer a private tunnel for a separate machine. Check the selected address again after restarting Dusk, especially before sharing project files. See [Data and privacy](privacy.md) for the information a server receives.

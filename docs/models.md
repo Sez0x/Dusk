@@ -1,22 +1,24 @@
 # Browse and import models
 
-The browser combines a small built-in catalog with the installed models reported by your current Ollama server. A catalog entry is a suggestion you can download. An installed entry is available to select. Changing servers can change the installed list.
+On desktop, **Models → Installed** shows models you can select now. **Catalog** lists suggestions you can download. On Android, the model picker shows installed models only. Both lists depend on which Ollama server you reach.
 
 ## Share a model between Android and desktop
 
 Pull a model once on the computer that runs Ollama. For example, run `ollama pull qwen2.5-coder:1.5b` there, or use **Models** on a desktop connected to that computer's full Ollama API. Check the exact tag with `ollama list`.
 
-1. On Android, tap the model name beside **Code**, then **Refresh models**. Select the installed tag. The phone downloads the list and sends text for generation. The weights stay on the host.
-2. On desktop, reconnect to the same Ollama instance in **Settings**, open **Models** and choose **Use** for that tag. A PC on an SSH tunnel can reach the same host as a phone using a private HTTPS address.
+1. On Android, tap the model name beside **Code**, then **Refresh models**. If the screen says **No local models**, tap **Refresh models** below that message. Select the installed tag. The phone downloads the list and sends text for generation. The weights stay on the host.
+2. On desktop, open **Settings → Ollama server**, check the address and choose **Connect** to refresh the list. Open **Models** and choose **Use** for that tag. A PC on an SSH tunnel can reach the same host as a phone using a [private HTTPS address](servers.md#connect-android-over-private-https).
 3. Send a short prompt from each device. Replies can differ. Choosing a model on one device leaves the other device's selection alone.
 
-If a model disappears, check the host and refresh before sending more work. Android saves the selected name. If it becomes unavailable, check which model is shown after refresh. Switching models within a thread can send previous messages to the newly chosen model. Start a new chat to keep the contexts separate.
+Android remembers your choice. If that model disappears, the phone selects the first eligible model when it refreshes, or shows **No local models** if none remain. Check the name before sending. Changing the model keeps the active thread, so the next request can send earlier messages to the new model. Choose **New chat** to start with an empty conversation.
 
 ## Pull your first model
 
-1. Check the server address in **Settings**. Model storage and inference use that machine.
+Use the Windows app or the browser interface for these steps. If you only have a phone, ask the host operator to install the model, then refresh the list on Android.
+
+1. Check the server address in **Settings**. Connect to the full Ollama service locally or through the [desktop SSH tunnel](servers.md#connect-another-machine-over-ssh). The optional phone bridge only lists models and handles text conversations.
 2. Open **Models**. Choose **Pull** beside a catalog entry, or paste a supported name or link and choose **Pull model**.
-3. Let the transfer finish. A first download needs a network connection from the model host and enough free storage there.
+3. Keep the session open until **Download complete** appears. The host needs registry access and enough free storage. If the connection drops, check `ollama list` on the host before retrying.
 4. Choose **Use** beside the installed model. Confirm its name in the composer.
 5. In **Chat**, send a small test such as `What does 65 % 60 return in JavaScript?`. A correct answer is 5. The first reply may take longer while the server loads the weights.
 
@@ -28,7 +30,7 @@ Enter `qwen2.5-coder:1.5b` to request a particular variant of [Qwen2.5 Coder](ht
 
 ### Ollama library page
 
-Paste `https://ollama.com/library/qwen2.5-coder:1.5b` to request the same model by URL. Use a model's library page instead of a search results URL. Check the publisher, license and supported use cases on the page.
+Paste `https://ollama.com/library/qwen2.5-coder:1.5b` in **Model name or link** to request the same model by URL. If the copied link contains `%3A`, tracking parameters or a fragment, enter the plain tag `qwen2.5-coder:1.5b`. Check the publisher, license and supported use cases on the page.
 
 ### Hugging Face GGUF repository
 
@@ -51,4 +53,13 @@ Start with a small instruction-tuned text model for the connection test. A model
 
 ## Manage server storage
 
-Run `ollama list` on the model host to see installed names and sizes. Check which other users and projects rely on a model before removing it. Use the server's administration tools for cleanup. Uninstalling the Dusk client leaves downloaded weights on that server.
+Run these commands on the model host. The [Ollama CLI reference](https://docs.ollama.com/cli) describes the difference between installed models and models loaded in memory.
+
+```sh
+ollama list
+ollama ps
+```
+
+If a model appears only in the first list, it is still installed. The next request can load it into memory. To free memory after a task, wait for active users to finish and run `ollama stop qwen2.5-coder:1.5b`, substituting the exact running name.
+
+Removing a download affects everyone using that host. If you administer the host and intend to remove the model from disk, confirm the exact tag with `ollama list`, then use `ollama rm` followed by that tag. Refresh the list on each client. Uninstalling Dusk leaves the host's models in place.

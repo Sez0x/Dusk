@@ -4,16 +4,18 @@ Dusk Community uses Node.js 22 or later and browser JavaScript. The source runs 
 
 ## Get a working copy
 
+Close any other Dusk instance using port 4317 before starting the server.
+
 ```sh
 git clone https://github.com/Sez0x/Dusk.git
 cd Dusk
 node --version
 node --test
 node dusk.mjs --help
-node dusk.mjs
+node dusk.mjs --no-update
 ```
 
-Open `http://127.0.0.1:4317` to inspect the interface. For a live model test, first [start Ollama](servers.md). For editing tests, stop the process and restart it with the path to a throwaway project. The [coding tutorial](workflow.md) supplies a small fixture with a failing test.
+The `--no-update` flag keeps the process on your working copy even if a newer release is cached. Open `http://127.0.0.1:4317` to inspect the interface. For a live model test, first [start Ollama](servers.md). For editing tests, stop the process and append the path to a throwaway project to the same command. The [coding tutorial](workflow.md) supplies a small fixture with a failing test.
 
 ## Source map
 
@@ -23,6 +25,19 @@ Open `http://127.0.0.1:4317` to inspect the interface. For a live model test, fi
 - `project.mjs` implements the workspace traversal, text selection, proposal tracking and reviewed file writes.
 - `ui/index.html`, `ui/style.css` and `ui/app.js` implement the browser client. Reload after a browser change. Restart the Node process after a server change.
 - `docs/` holds the Markdown guides. Use relative links between guides so they work both in the repository and on the documentation site.
+
+## Windows desktop app
+
+Follow the [Windows build instructions](../windows/README.md) for the x64 launcher, installers and portable ZIP. Build in a clean parent folder. The scripts create sibling directories for the payload, tools and release files.
+
+`windows/DuskWindow.cs` hosts WebView2 and starts the bundled Node.js process through `windows/desktop.mjs`. The launcher injects `windows/desktop.js` to add **Open folder** and **Restart to update**. Both controls restart the local server. Test the launcher from the repository root after closing any running copy.
+
+```powershell
+& '..\payload\Dusk Community.exe' --smoke-test | Out-Null
+$LASTEXITCODE
+```
+
+Exit code `0` confirms the window loaded the interface and found the project, update and message controls. This check skips updates. Test a project switch and a staged update separately.
 
 ## Request lifecycle
 
