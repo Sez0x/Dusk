@@ -39,7 +39,7 @@ export function createDusk(directory,updates={state:disabled,check:disabled}) {
     if (action === 'chat') {
       if (!models.includes(body.model)) throw Error('Choose an installed model.')
       const files = workspace.context(body.code ? body.files : [])
-      const {reply,edits} = await chat(target,body.model,body.messages,files,body.code)
+      const {reply,edits} = await chat(target,body.model,body.messages,files,body.code,body.effort)
       if (workspace !== project) throw Error('Server changed. Reload Dusk.')
       return {reply,edits:workspace.propose(files,edits)}
     }

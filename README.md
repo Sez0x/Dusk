@@ -10,6 +10,12 @@
 
 **Dusk Community** is an open-source coding assistant for [Ollama](https://ollama.com/). Run a model on your computer or a server you control. On desktop, choose project files and review proposed changes. On Android, ask questions or paste code snippets. Both devices can use the same models, with separate conversations.
 
+## Reasoning effort in 0.2.1
+
+Use the **Effort** slider in **Chat** or **Code** with any installed text model. Start with **Medium**, try **Low** for a quick question, or use **High** or **Ultra** to check a difficult change. Dusk uses the [thinking controls your model supports](docs/models.md#choose-reasoning-effort) and gives other models guidance. Effort changes how the model approaches the next reply. It sets no planning-step limit and keeps file approval in your hands.
+
+Desktop users can get 0.2.1 from **Settings → Automatic updates → Check now** and restart. For Android, the 0.2.1 slider is available in the [source build](android/README.md). The v0.2.0 APK predates this feature.
+
 ## Windows downloads
 
 | Windows x64 | Choose this if you want to… |
