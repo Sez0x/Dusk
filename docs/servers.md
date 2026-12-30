@@ -158,6 +158,8 @@ The phone needs two native Ollama routes at the root of that address. An OpenAI-
 - [GET /api/tags](https://docs.ollama.com/api/tags) returns a `models` list with a `name` for each installed model.
 - [POST /api/chat](https://docs.ollama.com/api/chat) accepts the model name, text messages and `stream: false`. Dusk reads the reply from `message.content`.
 
+For [reasoning effort](models.md#choose-reasoning-effort), 0.2.1 also checks the optional `POST /api/show` route with the model name. The [0.2.1 bridge](../android/Dusk-Bridge.mjs) exposes only the thinking information needed by the phone and accepts a `think` setting on chat requests. Older bridges use guidance alone.
+
 **Only the desktop app accepts HTTP.** Keep HTTP on the same computer or use the [SSH tunnel](#connect-another-machine-over-ssh) above. A desktop connection needs the full Ollama API for model downloads and structured edits.
 
 Keep model APIs off the public internet. Prefer a private tunnel for a separate machine. Check the selected address again after restarting Dusk, especially before sharing project files. See [Data and privacy](privacy.md) for the information a server receives.

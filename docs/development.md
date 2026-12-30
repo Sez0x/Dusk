@@ -54,10 +54,12 @@ The local API uses JSON POST requests under `/api/` with the `X-Dusk: 1` header.
 - `connect` validates the supplied server origin and checks Ollama's model list before committing a change.
 - `pull` normalizes the model reference, requests the download and refreshes the list.
 - `files` lists eligible project-relative names.
-- `chat` checks the selected model, reads the chosen files for a Code request and returns the reply and any proposals.
+- `chat` checks the selected model, reads the chosen files for a Code request and returns the reply and any proposals. The optional `effort` field accepts `Low`, `Medium`, `High` or `Ultra`. Omitting it preserves the previous API behavior.
 - `apply` takes a pending proposal ID. The server looks up the reviewed replacement and checks the file again before writing.
 
-Ollama requests go to `/api/tags`, `/api/pull` and `/api/chat`. Both pull and chat request a single complete response. Code requests include a schema asking for an explanation and an array of edits. Each edit identifies an exact selected path and supplies the complete replacement in `after`. A model reply alone cannot write a file.
+Ollama requests go to `/api/tags`, `/api/show`, `/api/pull` and `/api/chat`. For effort, Dusk looks up the current model by name and maps the slider to its available thinking levels. Per-turn guidance stays out of the conversation history. If Ollama explicitly rejects the thinking option with HTTP 400, Dusk retries once without it.
+
+Both pull and chat request a single complete response. Code requests include a schema asking for an explanation and an array of edits. Each edit identifies an exact selected path and supplies the complete replacement in `after`. A model reply alone cannot write a file.
 
 ## Android client and bridge
 
@@ -66,9 +68,11 @@ See the [Android build instructions](../android/README.md) for the JDK, Android 
 The optional `android/Dusk-Bridge.mjs` runs as a separate process on the model host. It listens on `127.0.0.1:11436`. Put [private HTTPS access controls](servers.md#connect-android-over-private-https) in front of it. It has no password or user database.
 
 - `GET /api/tags` returns local model names. Entries marked remote and cloud tags are filtered out.
-- `POST /api/chat` takes an installed model name, text messages with roles and content, and `stream: false`. The bridge reconstructs that limited request and sends it to loopback Ollama on port 11434. Its response carries the assistant text.
+- `POST /api/show` returns thinking controls for an installed local model. It filters out templates, paths and system prompts.
+- `POST /api/chat` takes an installed model name, text messages with roles and content, `stream: false` and an optional boolean or named `think` setting. The bridge reconstructs that limited request and sends it to loopback Ollama on port 11434. Its response carries the assistant text.
 - Requests carrying an Origin header are rejected. The bridge has no desktop project, update, model management or tool endpoints. Keep the desktop on a direct or tunneled Ollama connection for those desktop features.
 - `node --test android/bridge.test.mjs` exercises discovery, request filtering and reply handling with a simulated upstream.
+- To check the Android mappings with a JDK, run `javac -d out android/Effort.java android/tests/EffortTest.java` followed by `java -cp out online.draftworks.dusk.community.EffortTest`. Choose a temporary output folder outside the checkout in place of `out` for both commands.
 
 Before shipping a new APK, test a new installation, a returning connection, a failed certificate, an empty model list and a successful Chat and Code turn. Check that **Stop** ignores a late reply, that switching servers clears context and that **Forget server** removes saved preferences. Increment the Android version code, sign with the same release identity and publish new checksums with the APK and bridge.
 

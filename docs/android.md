@@ -4,6 +4,12 @@ Use the same Ollama models on your phone and computer. Ask a question from the p
 
 [Download the Android APK](https://github.com/Sez0x/Dusk/releases/latest/download/Dusk-Android.apk) · [Set up a private server](servers.md#connect-android-over-private-https) · [Check the release](https://github.com/Sez0x/Dusk/releases/latest)
 
+## Reasoning effort
+
+The [0.2.1 source build](../android/README.md) adds an **Effort** slider above the message field in both Chat and Code. Pick a model, then choose [Low, Medium, High or Ultra](models.md#choose-reasoning-effort) before sending. The choice lasts for the current session. The v0.2.0 APK has no slider.
+
+For native thinking controls, connect to Ollama directly over private HTTPS or use [the bridge from the same checkout](../android/Dusk-Bridge.mjs). An older bridge still works with reasoning guidance.
+
 ## Choose your setup
 
 Dusk Community needs Android 8.0 or later and a reachable **private HTTPS address** for Ollama. The computer running Ollama is the **host**. It stores the models and generates replies. Your phone sends the conversation and displays the answer.

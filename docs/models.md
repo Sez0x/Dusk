@@ -2,6 +2,21 @@
 
 On desktop, **Models → Installed** shows models you can select now. **Catalog** lists suggestions you can download. On Android, the model picker shows installed models only. Both lists depend on which Ollama server you reach.
 
+## Choose reasoning effort
+
+Move **Effort** before sending a message in Chat or Code. The setting starts at **Medium** and follows you when switching modes or models in the same session.
+
+| Level | What Dusk asks for |
+| --- | --- |
+| Low | Answer directly with minimal reasoning. |
+| Medium | Check the main constraints. |
+| High | Check assumptions and edge cases. |
+| Ultra | Compare approaches and verify the result against every requirement. |
+
+Dusk asks Ollama which [thinking settings](https://docs.ollama.com/capabilities/thinking) the selected model supports. With three levels, High and Ultra share the highest native setting. With an on/off switch, High and Ultra turn thinking on. Each level has separate guidance, so the slider also works when the server lacks native controls. How closely a model follows guidance varies.
+
+Effort affects the next reply. It sets no time or step limit, changes no project permissions and leaves existing server and context limits in place. In desktop Code, you still review each proposed file before applying it.
+
 ## Share a model between Android and desktop
 
 Pull a model once on the computer that runs Ollama. For example, run `ollama pull qwen2.5-coder:1.5b` there, or use **Models** on a desktop connected to that computer's full Ollama API. Check the exact tag with `ollama list`.

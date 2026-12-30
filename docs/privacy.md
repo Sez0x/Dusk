@@ -2,6 +2,8 @@
 
 Your desktop or Android device sends messages to the model host you choose. Draftworks hosts the guides. Check **Settings → Ollama server** on desktop or **••• → Server settings** on Android before sharing private information.
 
+In 0.2.1, both clients check reasoning support with the selected model name before a reply. This lookup includes no conversation or project files. The chat request includes reasoning guidance and, when supported, a thinking setting. Dusk keeps the guidance and Ollama’s separate thinking field out of the displayed conversation.
+
 ## On desktop
 
 - **Windows app or browser** displays replies, file names and proposed changes. Each window or tab keeps its own conversation history in memory. Copy anything you need before closing, reloading, switching servers or opening another project.
