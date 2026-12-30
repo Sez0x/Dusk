@@ -46,6 +46,10 @@
         <div class="row">
           <button type="button" id="choose" data-icon="folder" data-lock>Choose files</button>
           <select id="model" aria-label="Model" data-lock></select>
+          <label class="effort" title="Adjust how much the model thinks. Models without a thinking control get guidance instead.">
+            <span>Effort <strong id="effortLevel"></strong></span>
+            <input id="effort" type="range" min="0" max="3" step="1" value="1" aria-label="Reasoning effort" data-lock>
+          </label>
           <button id="send" class="primary" data-icon="send" aria-label="Send" title="Send (Enter)"></button>
         </div>
       </form>

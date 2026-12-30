@@ -60,6 +60,14 @@ document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.close
 let server = '', project = '', installed = [], catalog = [], connected = false, busy = false;
 let current;
 const threads = [];
+const efforts = ['Low', 'Medium', 'High', 'Ultra'];
+function showEffort() {
+  const level = efforts[$('effort').value];
+  $('effortLevel').textContent = level;
+  $('effort').setAttribute('aria-valuetext', level);
+}
+$('effort').oninput = showEffort;
+showEffort();
 
 function fresh(code = false) {
   if (current && !current.messages.length) threads.splice(threads.indexOf(current), 1);
@@ -112,7 +120,7 @@ function refresh() {
   $('start').textContent = connected ? 'Browse models' : 'Open settings';
   $('hint').textContent = code ? 'Review changes before applying them.' : 'History clears on reload or server change.';
   document.querySelectorAll('[data-lock]').forEach(b => b.disabled = busy);
-  $('model').disabled = busy || !installed.length;
+  $('model').disabled = $('effort').disabled = busy || !installed.length;
   $('send').disabled = busy || !connected || !installed.length || !$('prompt').value.trim();
   $('prompt').readOnly = busy;
 }
@@ -360,6 +368,7 @@ $('composer').onsubmit = async event => {
   const content = $('prompt').value.trim();
   const { messages, files, code, views } = current;
   const model = $('model').value;
+  const effort = efforts[$('effort').value];
   lock(true);
   current.draft = '';
   messages.push({ role: 'user', content });
@@ -369,7 +378,7 @@ $('composer').onsubmit = async event => {
   $('messages').append(pending);
   bottom();
   try {
-    const result = await request('chat', { server, model, messages, code, files: code ? files : [] });
+    const result = await request('chat', { server, model, effort, messages, code, files: code ? files : [] });
     messages.push({ role: 'assistant', content: result.reply });
     views.push(answer(result.reply), ...(result.edits || []).map(proposal));
     showThread(current);

@@ -68,6 +68,19 @@ dialog > .row:first-child {margin-bottom:20px}
 h2 {font-size:22px; font-weight:600; margin:0; letter-spacing:-.5px}
 label {display:block; margin-bottom:7px}
 input {width:100%; padding:9px 12px; background:var(--bg); border:1px solid #374251; border-radius:9px}
+.effort {flex:none; width:112px; margin:0 5px; font-size:12px; line-height:16px; color:#bdc9d8}
+.effort span {display:flex; justify-content:space-between}
+#effortLevel {font-weight:600; color:var(--ink)}
+#effort {display:block; height:24px; margin:0; padding:0; border:0; background:transparent; cursor:pointer}
+.effort:has(:disabled) {opacity:.5}
+#effort:disabled {cursor:default}
+@media (forced-colors:none) {
+  #effort {appearance:none; --spectrum:linear-gradient(90deg,#a6f1f3,#7dadff,#bf8bff,#ff85c1)}
+  #effort::-webkit-slider-runnable-track {height:8px; border-radius:8px; background:var(--spectrum)}
+  #effort::-moz-range-track {height:8px; border-radius:8px; background:var(--spectrum)}
+  #effort::-webkit-slider-thumb {appearance:none; margin-top:-4px; width:16px; height:16px; background:#283348; border:3px solid #fff; border-radius:50%; box-shadow:0 1px 5px #0008}
+  #effort::-moz-range-thumb {width:10px; height:10px; background:#283348; border:3px solid #fff; border-radius:50%; box-shadow:0 1px 5px #0008}
+}
 input[type=checkbox] {width:auto; flex-shrink:0; accent-color:var(--blue)}
 #paths {overflow:auto; height:37dvh; margin:16px 0}
 #paths label {display:flex; align-items:center; gap:7px; padding:6px; cursor:pointer; margin:0}
@@ -89,5 +102,10 @@ input[type=checkbox] {width:auto; flex-shrink:0; accent-color:var(--blue)}
   textarea,input {font-size:16px}
   #choose {padding:7px 3px}
   #model {padding:7px 0; max-width:49%}
+}
+@media(max-width:480px) {
+  #composer .row:has(#choose:not([hidden])) {display:grid; grid-template-columns:auto minmax(0,1fr) auto}
+  #choose:not([hidden]) ~ #model {grid-column:2/-1; max-width:100%}
+  #choose:not([hidden]) ~ .effort {grid-column:1/3; width:min(210px,92%)}
 }
 @media(prefers-reduced-motion:reduce) {button {transition:none}}
