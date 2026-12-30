@@ -4,7 +4,7 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Locale;
 
-/** An origin only. The app supplies the two permitted API paths. */
+/** An origin only. The app supplies the permitted API paths. */
 final class ServerAddress {
     static String parse(String input) {
         String raw = input == null ? "" : input.trim();

@@ -32,6 +32,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupMenu;
 import android.widget.ScrollView;
+import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 import java.util.ArrayList;
@@ -68,6 +69,7 @@ public final class DuskActivity extends Activity {
 
     private static final class Session {
         String origin = "", model = "", address = "";
+        Effort effort = Effort.MEDIUM;
         boolean code, editing;
         final ArrayList<String> models = new ArrayList<>();
         Conversation chat = new Conversation(), snippets = new Conversation();
@@ -439,8 +441,9 @@ public final class DuskActivity extends Activity {
             warn.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
             block(root,warn,0);
         }
+        if (!session.model.isEmpty()) drawEffort(side);
         LinearLayout compose = row();
-        compose.setPadding(margin,dp(7),margin,dp(12));
+        compose.setPadding(margin,0,margin,dp(12));
         compose.setGravity(Gravity.BOTTOM);
         field = editor(request==null?thread.draft:"",session.code?"Paste code or ask…":"Message Dusk",false);
         field.setContentDescription(session.code?"Code message":"Chat message");
@@ -454,6 +457,41 @@ public final class DuskActivity extends Activity {
         buttonParams.leftMargin=dp(8);
         compose.addView(send,buttonParams);
         block(root,compose,0);
+    }
+
+    private void drawEffort(int side) {
+        LinearLayout controls = row();
+        controls.setPadding(side,0,side,0);
+        controls.addView(text("Effort",14,SOFT,true));
+        TextView level = text(session.effort.label,14,BLUE,true);
+        level.setMinEms(4);
+        level.setGravity(Gravity.END);
+        SeekBar slider = new SeekBar(this);
+        Effort[] levels = Effort.values();
+        slider.setMax(levels.length-1);
+        slider.setKeyProgressIncrement(1);
+        slider.setProgress(session.effort.ordinal());
+        slider.setThumbTintList(ColorStateList.valueOf(BLUE));
+        slider.setProgressTintList(ColorStateList.valueOf(BLUE));
+        slider.setProgressBackgroundTintList(ColorStateList.valueOf(LINE));
+        GradientDrawable tick = shape(SOFT,2,false);
+        tick.setSize(dp(4),dp(4));
+        slider.setTickMark(tick);
+        slider.setTooltipText("Adjust how deeply the model reasons. Models without thinking controls receive guidance.");
+        slider.setContentDescription("Reasoning effort, "+session.effort.label);
+        slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
+                session.effort=levels[progress];
+                level.setText(session.effort.label);
+                bar.setContentDescription("Reasoning effort, "+session.effort.label);
+            }
+            @Override public void onStartTrackingTouch(SeekBar bar) {}
+            @Override public void onStopTrackingTouch(SeekBar bar) {}
+        });
+        if (request!=null) disable(slider);
+        add(controls,slider,0,dp(48),1);
+        controls.addView(level);
+        block(root,controls,0);
     }
 
     private void question(LinearLayout parent, String question) {
@@ -562,9 +600,10 @@ public final class DuskActivity extends Activity {
         }
         final boolean code=session.code;
         final String model=session.model;
+        final Effort effort=session.effort;
         final List<Ollama.Turn> history=new ArrayList<>(thread.turns);
         runRequest(session.origin,false,client->{
-            String reply=client.chat(model,history,prompt,code);
+            String reply=client.chat(model,history,prompt,code,effort);
             return ()->{
                 thread.turns.add(new Ollama.Turn(prompt,reply));
                 thread.draft="";
